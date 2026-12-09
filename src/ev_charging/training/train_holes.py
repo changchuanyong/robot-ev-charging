@@ -201,6 +201,7 @@ def run(args: argparse.Namespace) -> dict:
         "initial_weights_exists": args.weights.is_file(),
         "weights_validation": "pending_training",
         "requested_epochs": args.epochs,
+        "checkpoint_metric": args.checkpoint_metric,
         "training_parameters": {
             key: getattr(args, key) for key in ("epochs", "imgsz", "device", "batch", "workers")
         },
@@ -214,6 +215,8 @@ def run(args: argparse.Namespace) -> dict:
         report["training_parameters"]["mask_ratio"] = args.mask_ratio
     if args.mosaic is not None:
         report["training_parameters"]["mosaic"] = args.mosaic
+    if args.seed is not None:
+        report["training_parameters"]["seed"] = args.seed
     atomic_persist_json(report_path, report)
     if args.prepare_only:
         return report
@@ -265,6 +268,25 @@ def run(args: argparse.Namespace) -> dict:
         report["input_manifest_sha256"] = sha256_file(input_manifest)
         report.update(status="training", training_data=str(training_yaml))
         atomic_persist_json(report_path, report)
+        trainer_options = {}
+        if args.checkpoint_metric == "mask-map50-95":
+            from ultralytics.models.yolo.segment.train import SegmentationTrainer
+
+            class MaskScoreTrainer(SegmentationTrainer):
+                def validate(self):
+                    previous = self.best_fitness
+                    metrics, _ = super().validate()
+                    if metrics is None:
+                        return None, None
+                    score = float(metrics["metrics/mAP50-95(M)"])
+                    if not math.isfinite(score):
+                        raise ValueError("validation mask mAP50-95 is not finite")
+                    self.best_fitness = score if previous is None else max(previous, score)
+                    if previous is None or score >= previous:
+                        self.selected_mask_epoch = self.epoch + 1
+                    return metrics, score
+
+            trainer_options["trainer"] = MaskScoreTrainer
         with label_scan_scope():
             model.train(
                 data=str(training_yaml),
@@ -279,6 +301,7 @@ def run(args: argparse.Namespace) -> dict:
                 fliplr=0.0,
                 flipud=0.0,
                 **report["training_parameters"],
+                **trainer_options,
             )
         trainer = model.trainer
         if trainer.args.task != "segment" or Path(trainer.save_dir).resolve() != output:
@@ -301,6 +324,11 @@ def run(args: argparse.Namespace) -> dict:
         report["nonfinite_losses"] = nonfinite_losses
         if nonfinite_losses:
             raise ValueError(f"found {len(nonfinite_losses)} non-finite training or validation loss values")
+        if args.checkpoint_metric == "mask-map50-95":
+            report["selected_epoch"] = trainer.selected_mask_epoch
+            report["selected_mask_map50_95"] = float(
+                results[trainer.selected_mask_epoch - 1]["metrics/mAP50-95(M)"]
+            )
         best = output / "weights/best.pt"
         if not best.is_file():
             raise FileNotFoundError(f"training finished without best weights: {best}")
@@ -359,10 +387,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--lr0", type=float, help="Set the initial learning rate with AdamW")
     parser.add_argument("--mask-ratio", type=int, choices=(1, 2, 4), help="Training mask downsampling ratio")
     parser.add_argument("--mosaic", type=float, help="Override the mosaic augmentation probability")
+    parser.add_argument("--seed", type=int, help="Training seed")
+    parser.add_argument(
+        "--checkpoint-metric",
+        choices=("combined", "mask-map50-95"),
+        default="combined",
+        help="Metric used to select best.pt",
+    )
     parser.add_argument(
         "--prepare-only", action="store_true", help="validate dataset without loading/downloading weights"
     )
     args = parser.parse_args(argv)
+    if args.seed is not None and args.seed < 0:
+        parser.error("seed must be nonnegative")
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))
     if not isinstance(config, dict):
         parser.error("training config must be a JSON object")

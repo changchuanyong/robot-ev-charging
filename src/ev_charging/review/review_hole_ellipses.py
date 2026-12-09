@@ -76,15 +76,16 @@ def validate_holes(holes, bounds, status):
 
 
 class EllipseReviewStore:
-    def __init__(self, dataset: Path, output: Path):
+    def __init__(self, dataset: Path, output: Path, *, image_root=ROOT / "dataset/vision/images"):
         self.output = output.resolve()
+        image_root = image_root.resolve()
         self.rows = {}
         for path in sorted((dataset / "annotations").glob("*/*.json")):
             row = read_json(path)
             if row["image_sha256"] != path.stem or path.stem in self.rows:
                 raise ValueError(f"图像索引冲突：{path}")
             image = (ROOT / row["image"]).resolve()
-            if not image.is_relative_to((ROOT / "dataset/vision/images").resolve()):
+            if not image.is_relative_to(image_root):
                 raise ValueError(f"图像在图库之外：{path}")
             row["image_path"] = image
             self.rows[path.stem] = row
@@ -191,8 +192,8 @@ class EllipseReviewStore:
         return sha256_file(path)
 
 
-def create_server(dataset, output, port=0):
-    store = EllipseReviewStore(dataset, output)
+def create_server(dataset, output, port=0, *, image_root=ROOT / "dataset/vision/images"):
+    store = EllipseReviewStore(dataset, output, image_root=image_root)
     token = secrets.token_urlsafe(32)
 
     class Handler(ReviewRequestHandler):
@@ -235,10 +236,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DATASET)
     parser.add_argument("--output", type=Path, default=REVIEWS)
+    parser.add_argument("--image-root", type=Path, default=ROOT / "dataset/vision/images")
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
-    server = create_server(args.dataset, args.output, args.port)
+    server = create_server(args.dataset, args.output, args.port, image_root=args.image_root)
     print(f"http://127.0.0.1:{server.server_port}/", flush=True)
     serve_review(server, open_browser=not args.no_browser)
 

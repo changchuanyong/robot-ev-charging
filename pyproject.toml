@@ -29,6 +29,12 @@ ev-train-port = "ev_charging.training.train_port:main"
 ev-review-keypoints = "ev_charging.review.review_keypoints:main"
 ev-review-library = "ev_charging.review.review_library:main"
 ev-control-sim = "ev_charging.control.simulate:main"
+ev-seg-live = "ev_charging.vision.locate.gemini2_probe:main"
+ev-seg-capture = "ev_charging.capture.gemini2_group:main"
+ev-seg-train = "ev_charging.training.train_holes:main"
+ev-seg-eval = "ev_charging.vision.evaluation.evaluate_hole_ellipses:main"
+ev-seg-review = "ev_charging.review.review_hole_ellipses:main"
+ev-seg-runs = "ev_charging.scripts.seg_runs:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
