@@ -5,13 +5,17 @@
   "names": {
     "0": "hole"
   },
-  "weights": "runs/hole_seg_final40/weights/best.pt",
-  "weights_sha256": "d15b0d7b814c3f382a9a2a626b886e55fe46e6c9c18af7e0b2d091844ef794d2",
-  "training_run": "runs/hole_seg_final40",
+  "weights": "runs/hole_seg_map90_960_r2_train_refit_e100_s0/weights/best.pt",
+  "weights_sha256": "2b4ded68e81bfb91235364c3d207ff570f6e52d68ba73225fe9aba074307d972",
+  "training_run": "runs/hole_seg_map90_960_r2_train_refit_e100_s0",
+  "training_report": "runs/hole_seg_map90_960_r2_train_refit_e100_s0/training_report.json",
+  "training_report_sha256": "c779eafaeeba247b073bf38ad2f3d91a1824e8df9d5a1be3de313676c4301028",
   "development_validation": {
-    "images": 11,
-    "mask_map50": 0.881,
-    "mask_map50_95": 0.486,
-    "independent": false
-  }
+    "images": 14,
+    "mask_map50": 0.995,
+    "mask_map50_95": 0.8153336776879122,
+    "independent": false,
+    "protocol": "map90 fixed standard validation (mask_ratio=2, imgsz=960)"
+  },
+  "published_at": "2026-12-09T08:36:22.677251+00:00"
 }
