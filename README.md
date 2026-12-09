@@ -69,16 +69,17 @@ bash scripts/seg-runs.sh                  # 训练 run 的 KEEP/ARCHIVE 清单�
 当前相机：**Orbbec Gemini 2**，本机 SN `AY69663001W`，USB 2.0，RGB 1280×720 MJPG 30 fps，只采 RGB；内参来自 SDK，`validated: false`，不需要管理员权限，设备数必须恰好 1 台。
 
 ```powershell
-# 持续诊断：Esc / Ctrl+C 结束
-python -m ev_charging.vision.locate.gemini2_probe --output artifacts/hole_segmentation/gemini2_live_v2 --live
+# 持续诊断：Esc / Ctrl+C 结束；--exposure 固定亮度
+python -m ev_charging.vision.locate.gemini2_probe --output artifacts/hole_segmentation/gemini2_live_v2 --live --exposure 12000
 
 # 15 帧诊断；--show 开窗，默认离屏
 python -m ev_charging.vision.locate.gemini2_probe --output artifacts/hole_segmentation/gemini2_check_v3 --show
 
 # 采集一批 RGB；输出 rgb_XX.jpg + manifest.json
-python -m ev_charging.capture.gemini2_group --output artifacts/hole_segmentation/gemini2_batch_20261209 --group gemini2_mid_20261209 --split train --condition "室内白光，镜头正对，距离约 0.3 m"
+python -m ev_charging.capture.gemini2_group --output artifacts/hole_segmentation/gemini2_batch_20261209 --group gemini2_mid_20261209 --split train --condition "室内白光，镜头正对，距离约 0.3 m" --exposure 12000
 ```
 
+- `--exposure` / `--gain` 关闭硬件 AE 并写入手动值；不传则保持相机当前设置（默认硬件 AE）。
 - `--live` 持续采集并显示，保存首帧 `rgb_00.jpg` / `overlay_00.jpg` 和 `intrinsics.json`；`report.json` 记录最近 200 帧摘要。
 - 默认和 `--show` 采集 15 帧，逐帧写 `rgb_*.jpg`、`overlay_*.jpg`、`report.json`。
 - [realsense_segmentation.json](config/realsense_segmentation.json) 的相机字段是历史字段；Gemini 2 路径只读模型、布局和几何配置。
