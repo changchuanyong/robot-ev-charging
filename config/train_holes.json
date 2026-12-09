@@ -1,0 +1,8 @@
+﻿{
+  "weights": "yolo11n-seg.pt",
+  "epochs": 40,
+  "imgsz": 640,
+  "device": "0",
+  "batch": 16,
+  "workers": 0
+}

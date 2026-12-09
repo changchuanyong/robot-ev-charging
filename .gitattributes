@@ -1,3 +1,5 @@
 # These files are verified by SHA256 of their exact bytes.
 dataset/vision/calibrations/** -text
 dataset/vision/labels/** -text
+dataset/vision/hole_segmentation/annotations/** -text
+dataset/vision/hole_segmentation/labels/** -text

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "task": "segment",
+  "model_family": "yolo11",
+  "names": {
+    "0": "hole"
+  },
+  "weights": "runs/hole_seg_final40/weights/best.pt",
+  "weights_sha256": "d15b0d7b814c3f382a9a2a626b886e55fe46e6c9c18af7e0b2d091844ef794d2",
+  "training_run": "runs/hole_seg_final40",
+  "development_validation": {
+    "images": 11,
+    "mask_map50": 0.881,
+    "mask_map50_95": 0.486,
+    "independent": false
+  }
+}

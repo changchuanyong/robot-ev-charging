@@ -129,7 +129,7 @@ def preprocess_candidates(crop: np.ndarray, *, diagnostics=None, prepare=True, v
 
 
 class PosePipeline:
-    def __init__(self, config: dict, detector=None):
+    def __init__(self, config: dict, detector=None, segmenter=None):
         self.config = resolve_model_config(config)
         self.target_id = config["target_id"]
         if not isinstance(self.target_id, str) or not self.target_id.strip():
@@ -141,6 +141,7 @@ class PosePipeline:
             raise ValueError("invalid_detector_or_inlier_threshold")
         self.last_frame = None
         self._detector = detector
+        self._segmenter = segmenter
         self._modules = None
 
     def _load(self):
@@ -160,6 +161,66 @@ class PosePipeline:
             weights = Path(self.config["weights"])
             print(f"检测模型: {weights}", flush=True)
             detector = YOLO(str(weights))
+        segmentation_config = self.config.get("hole_segmentation")
+        segmenter = self._segmenter
+        self._segmentation_source = None
+        if segmentation_config is not None or segmenter is not None:
+            if segmentation_config is None:
+                segmentation_config = {}
+            if not isinstance(segmentation_config, dict):
+                raise ValueError("hole_segmentation_config_must_be_mapping")
+            segmentation_config = resolve_model_config(segmentation_config, verify=segmenter is None)
+            segmentation_config.setdefault("class_id", 0)
+            segmentation_config.setdefault("class_name", "hole")
+            segmentation_config.setdefault("confidence", float(self.config["confidence"]))
+            class_id = segmentation_config["class_id"]
+            if type(class_id) is not int or class_id < 0:
+                raise ValueError("invalid_hole_segmentation_class_id")
+            threshold = segmentation_config["confidence"]
+            if (
+                isinstance(threshold, (bool, np.bool_))
+                or not np.isfinite(float(threshold))
+                or not 0 < float(threshold) <= 1
+            ):
+                raise ValueError("invalid_hole_segmentation_confidence")
+            class_name = segmentation_config["class_name"]
+            if not isinstance(class_name, str) or not class_name.strip():
+                raise ValueError("invalid_hole_segmentation_class_name")
+            if segmenter is None:
+                from ultralytics import YOLO
+
+                segmenter = YOLO(str(segmentation_config["weights"]))
+            model_task = getattr(segmenter, "task", None)
+            if model_task is not None and model_task != "segment":
+                raise ValueError("hole_segmentation_checkpoint_must_be_segment_model")
+            names = getattr(segmenter, "names", None)
+            if names is not None:
+                if isinstance(names, dict):
+                    name = names.get(class_id, names.get(str(class_id)))
+                elif class_id < len(names):
+                    name = names[class_id]
+                else:
+                    name = None
+                if name != class_name:
+                    raise ValueError("hole_segmentation_checkpoint_class_name_mismatch")
+            injected = self._segmenter is not None
+            actual_weights = getattr(segmenter, "ckpt_path", None)
+            if actual_weights is None and not injected:
+                actual_weights = segmentation_config["weights"]
+            self._segmentation_source = {
+                "kind": "injected"
+                if injected
+                else segmentation_config.get("model_source", {}).get("kind", "explicit_weights"),
+                "weights": str(actual_weights) if actual_weights is not None else None,
+                "configured_weights": segmentation_config.get("weights"),
+                "configured_model_source": segmentation_config.get("model_source"),
+                "weights_sha256": None if injected else segmentation_config.get("weights_sha256"),
+                "implementation": f"{type(segmenter).__module__}.{type(segmenter).__qualname__}",
+                "task": model_task,
+                "class_id": class_id,
+                "class_name": class_name,
+                "confidence": float(threshold),
+            }
         self.geometry_source = None
         if self.config.get("geometry_reference"):
             from ev_charging.vision.geometry_reference import load_geometry_reference
@@ -192,12 +253,17 @@ class PosePipeline:
 
             self.observed_prior = load_prior(prior_path)
         self._modules, self._detector = modules, detector
+        self._segmenter, self._segmentation_config = segmenter, segmentation_config
 
     def _extract_points(
-        self, image: np.ndarray, *, projection: tuple, object_points=None, evidence=None
+        self, image: np.ndarray, *, projection: tuple, object_points=None, evidence=None, metadata=None
     ) -> tuple[dict, dict]:
         """Shared online extraction; diagnostics retain evidence from this same pass."""
         self._load()
+        if metadata is None:
+            metadata = {}
+        if self._segmentation_source is not None:
+            metadata["segmentation_model_source"] = dict(self._segmentation_source)
         result = self._detector(image, conf=float(self.config["confidence"]), verbose=False)
         boxes = [
             {"xyxy": [float(x) for x in box.xyxy[0].tolist()], "confidence": float(box.conf.item())}
@@ -217,9 +283,26 @@ class PosePipeline:
             )
         if x2 <= x1 or y2 <= y1:
             raise ValueError("invalid_detection_bbox")
+        metadata.update(detection_score=selected["confidence"], crop_xyxy=[x1, y1, x2, y2])
         diagnostics = {}
-        enhanced_bgr, candidates, _, _ = preprocess_candidates(crop, diagnostics=diagnostics)
+        metadata["contour_diagnostics"] = diagnostics
+        if self._segmenter is None:
+            enhanced_bgr, candidates, _, _ = preprocess_candidates(crop, diagnostics=diagnostics)
+            segmentation_diagnostics = None
+        else:
+            from ev_charging.vision.algorithms.segmentation import extract_aperture_candidates
+
+            candidates, segmentation_diagnostics = extract_aperture_candidates(
+                crop,
+                self._segmenter,
+                class_id=int(self._segmentation_config["class_id"]),
+                confidence=float(self._segmentation_config["confidence"]),
+            )
+            enhanced_bgr = crop
+            metadata["segmentation_diagnostics"] = segmentation_diagnostics
         if evidence is not None:
+            if segmentation_diagnostics is not None:
+                evidence["segmentation_diagnostics"] = segmentation_diagnostics
             for candidate in candidates:
                 center = next(
                     (
@@ -248,6 +331,7 @@ class PosePipeline:
             prefitted=True,
         )
         details = selection["diagnostics"]
+        metadata["correspondence_diagnostics"] = details
         if evidence is not None:
             evidence.update(
                 correspondence_diagnostics=details,
@@ -263,12 +347,7 @@ class PosePipeline:
                 selection_quality_ok=bool(details.get("selection_quality_ok", False)),
                 reason=selection["best"].get("pnp_error") or "ok",
             )
-        return selection["best"]["image_points"], {
-            "detection_score": selected["confidence"],
-            "crop_xyxy": [x1, y1, x2, y2],
-            "contour_diagnostics": diagnostics,
-            "correspondence_diagnostics": details,
-        }
+        return selection["best"]["image_points"], metadata
 
     def process(self, packet: FramePacket, now: float | None = None) -> dict:
         observation = empty_observation(packet, self.target_id, "not_processed")
@@ -289,8 +368,9 @@ class PosePipeline:
                 if current - packet.captured_at > float(self.config["max_frame_age_s"]):
                     raise ValueError("frame_expired_before_processing")
             matrix, coefficients, model = validate_camera(packet.camera, packet.image.shape)
+            observation["metadata"] = {}
             raw_points, metadata = self._extract_points(
-                packet.image, projection=(matrix, coefficients, model)
+                packet.image, projection=(matrix, coefficients, model), metadata=observation["metadata"]
             )
             labels = list(raw_points)
             if len(labels) < int(self.config["min_inliers"]):
