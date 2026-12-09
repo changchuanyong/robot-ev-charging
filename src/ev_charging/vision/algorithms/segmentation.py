@@ -214,7 +214,11 @@ def extract_aperture_candidates(
         if candidate.fit_valid:
             candidate.aperture_center = candidate.fitted_center
             candidate.aperture_diameter_px = float(np.sqrt(np.prod(candidate.ellipse_axes)))
-            detail["fitted_center"] = [float(value) for value in candidate.fitted_center]
+            detail.update(
+                fitted_center=list(candidate.fitted_center),
+                ellipse_axes=list(candidate.ellipse_axes),
+                ellipse_angle=candidate.ellipse_angle,
+            )
         detail.update(
             fit_valid=bool(candidate.fit_valid),
             fit_reject_reason=candidate.fit_reject_reason,

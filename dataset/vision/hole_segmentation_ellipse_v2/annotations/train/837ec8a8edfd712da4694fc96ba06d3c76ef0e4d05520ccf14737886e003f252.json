@@ -1,0 +1,49 @@
+{
+  "image": "dataset/vision/images/historical/837ec8a8edfd712da4694fc96ba06d3c76ef0e4d05520ccf14737886e003f252.jpg",
+  "image_sha256": "837ec8a8edfd712da4694fc96ba06d3c76ef0e4d05520ccf14737886e003f252",
+  "width": 1920,
+  "height": 1080,
+  "split": "train",
+  "group_id": "historical_train_unknown_session",
+  "roi_bbox_xyxy": [
+    496,
+    197,
+    1329,
+    980
+  ],
+  "annotation_source": "ai_pseudo_labels_ellipse_with_structure_and_keypoints",
+  "human_reviewed": false,
+  "weights_sha256": [
+    "4d3a8eead2950bd01a3eca2929c57f65ae543608e7f5ca62cb065b2c104fcc36",
+    "d15b0d7b814c3f382a9a2a626b886e55fe46e6c9c18af7e0b2d091844ef794d2"
+  ],
+  "excluded": true,
+  "instances": [],
+  "diagnostics": {
+    "method": "observed_2d_layout",
+    "valid_center_count": 7,
+    "hypothesis_count": 2,
+    "selection_quality_ok": false,
+    "ambiguous": false,
+    "structural_support_ok": true,
+    "score_margin": 0.8433099348649371,
+    "anchor_pair_count": 9,
+    "score": 4.742057728736159,
+    "template_index": 11,
+    "aperture_support_count": 5,
+    "association_count": 5,
+    "excluded_without_aperture": [],
+    "normalized_errors": {
+      "DC_neg": 0.0,
+      "DC_pos": 0.0,
+      "PE": 0.0,
+      "CC2": 0.04106808271404531,
+      "CC1": 0.07816610608529244
+    },
+    "orientation_evidence": {
+      "ok": true,
+      "reason": "observed_DC_PE_CC2_aperture_sizes"
+    }
+  },
+  "exclusion_reason": "insufficient_verified_apertures"
+}

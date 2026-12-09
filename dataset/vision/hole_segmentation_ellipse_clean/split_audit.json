@@ -1,0 +1,64 @@
+{
+  "source": "dataset/vision/hole_segmentation_ellipse_v2/manifest.json",
+  "base_train": 128,
+  "updated_train": 122,
+  "validation": 11,
+  "method": "SIFT matching and RANSAC homography on uniformly resized 384x384 crops, followed by grayscale correlation and overlap",
+  "removed_train_pairs": [
+    {
+      "validation_sha256": "a2a389289f09a0a118d523d6ab13f81578de86a0a78d8f470547ba4e8aa08d2c",
+      "removed_train_sha256": "31360aef2c002ffb21e8b16efde04ac77dd8c7ec267f7aac63a9d86642bdb9a7",
+      "inliers": 63,
+      "matches": 72,
+      "aligned_intensity_correlation": 0.999,
+      "aligned_overlap": 0.956
+    },
+    {
+      "validation_sha256": "db0210df0594494022a8aaa9261b6cd17c2597b658e30a37e14d8e1a58d16046",
+      "removed_train_sha256": "6931fbfef6fdb1e4c090ce981089b6db107d4ed99f3acc7704c905944a391f28",
+      "inliers": 56,
+      "matches": 59,
+      "aligned_intensity_correlation": 0.9939,
+      "aligned_overlap": 0.993
+    },
+    {
+      "validation_sha256": "5947dbd7962998100bacfb3332c5c7b520b735bc64992b7950c1e25d24ac2154",
+      "removed_train_sha256": "ab0b24bb99c9802c67a81f8347feb4ef71f0bd41a30673b254f0d5ab738830e3",
+      "inliers": 27,
+      "matches": 35,
+      "aligned_intensity_correlation": 0.972,
+      "aligned_overlap": 0.946
+    },
+    {
+      "validation_sha256": "5947dbd7962998100bacfb3332c5c7b520b735bc64992b7950c1e25d24ac2154",
+      "removed_train_sha256": "af2a9a5619fa3841b00aec3a1f3acce71710023fa6ae018001cff9b046f260e1",
+      "inliers": 31,
+      "matches": 44,
+      "aligned_intensity_correlation": 0.9774,
+      "aligned_overlap": 0.986
+    },
+    {
+      "validation_sha256": "db0210df0594494022a8aaa9261b6cd17c2597b658e30a37e14d8e1a58d16046",
+      "removed_train_sha256": "af3199f47f8899ccdc14688fe5dff6ef4af006b7097b6ff4fc989de4641934f4",
+      "inliers": 49,
+      "matches": 49,
+      "aligned_intensity_correlation": 0.9929,
+      "aligned_overlap": 0.996
+    },
+    {
+      "validation_sha256": "db0210df0594494022a8aaa9261b6cd17c2597b658e30a37e14d8e1a58d16046",
+      "removed_train_sha256": "cd0ecb8687aed3a4ba6a20765132f601556a0b775bd643c3dfa6f01b30d10073",
+      "inliers": 54,
+      "matches": 55,
+      "aligned_intensity_correlation": 0.9942,
+      "aligned_overlap": 0.993
+    }
+  ],
+  "exclude_from_comparisons_to_precleanup_checkpoints": [
+    "5947dbd7962998100bacfb3332c5c7b520b735bc64992b7950c1e25d24ac2154",
+    "a2a389289f09a0a118d523d6ab13f81578de86a0a78d8f470547ba4e8aa08d2c",
+    "b141e1e74ad492f4278913f1aa7bc1e04ce821a0eb0404b58a2dfdc848ba3722",
+    "db0210df0594494022a8aaa9261b6cd17c2597b658e30a37e14d8e1a58d16046"
+  ],
+  "limitation": "Historical capture-session identity is unknown; matching scene evidence is not proof of exact same frame."
+}

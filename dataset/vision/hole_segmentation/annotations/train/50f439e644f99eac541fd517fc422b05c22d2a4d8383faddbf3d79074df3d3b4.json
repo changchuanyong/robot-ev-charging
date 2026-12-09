@@ -1,0 +1,25 @@
+{
+  "image": "dataset/vision/images/2026-10-30/50f439e644f99eac541fd517fc422b05c22d2a4d8383faddbf3d79074df3d3b4.png",
+  "image_sha256": "50f439e644f99eac541fd517fc422b05c22d2a4d8383faddbf3d79074df3d3b4",
+  "width": 1280,
+  "height": 720,
+  "split": "train",
+  "group_id": "d415_collection_0313_0317",
+  "annotation_source": "ai_assisted_seeded_intensity_polygon",
+  "human_reviewed": false,
+  "registration": {
+    "source": "ORB_planar_registration",
+    "reference_image_sha256": "5bf86c3c6c1137237714f01f13a2d737ff5cb05fec6649ecc438fa6f1b184887",
+    "inlier_count": 9
+  },
+  "instances": [],
+  "roi_bbox_xyxy": [
+    481,
+    10,
+    1227,
+    700
+  ],
+  "excluded": true,
+  "review_notes": "AI-assisted draft; all accepted boundaries require visual overlay review. Incomplete images excluded from training.",
+  "exclusion_reason": "registration_or_aperture_boundary_incomplete"
+}

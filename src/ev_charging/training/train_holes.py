@@ -123,6 +123,7 @@ def validate_dataset(data_path: Path) -> tuple[dict, dict[str, list[Path]]]:
         raise ValueError("dataset path must be a string")
     root = _resolve_path(root_value, data_path.parent)
     images_by_split = {}
+    train_fingerprints = {}
     summary = {"yaml": str(data_path), "yaml_sha256": sha256_file(data_path), "names": {"0": "hole"}}
     for split in ("train", "val"):
         images = _split_images(data.get(split), root, split)
@@ -139,6 +140,13 @@ def validate_dataset(data_path: Path) -> tuple[dict, dict[str, list[Path]]]:
             except (OSError, ValueError, SyntaxError) as exc:
                 raise ValueError(f"{split}: unreadable or invalid image {image}: {exc}") from exc
             count = _validate_label(_label_path(image))
+            fingerprint = sha256_file(image)
+            if split == "train":
+                train_fingerprints.setdefault(fingerprint, image)
+            elif fingerprint in train_fingerprints:
+                raise ValueError(
+                    f"train and val contain byte-identical images: {train_fingerprints[fingerprint]} and {image}"
+                )
             instances += count
             backgrounds += count == 0
         if instances == 0:
@@ -152,8 +160,6 @@ def validate_dataset(data_path: Path) -> tuple[dict, dict[str, list[Path]]]:
             "instances": instances,
             "background_images": backgrounds,
         }
-    if set(images_by_split["train"]) & set(images_by_split["val"]):
-        raise ValueError("train and val contain overlapping image paths")
     return summary, images_by_split
 
 
@@ -200,6 +206,14 @@ def run(args: argparse.Namespace) -> dict:
         },
         "independent_validation": False,
     }
+    if args.lr0 is not None:
+        report["training_parameters"].update(
+            optimizer="AdamW", lr0=args.lr0, momentum=0.9, warmup_bias_lr=0.0
+        )
+    if args.mask_ratio is not None:
+        report["training_parameters"]["mask_ratio"] = args.mask_ratio
+    if args.mosaic is not None:
+        report["training_parameters"]["mosaic"] = args.mosaic
     atomic_persist_json(report_path, report)
     if args.prepare_only:
         return report
@@ -273,10 +287,20 @@ def run(args: argparse.Namespace) -> dict:
             if sha256_file(output / relative) != entry["sha256"]:
                 raise ValueError(f"training input changed: {relative}")
         with (output / "results.csv").open(encoding="utf-8-sig", newline="") as stream:
-            epochs = [int(row["epoch"]) for row in csv.DictReader(stream, skipinitialspace=True)]
+            results = list(csv.DictReader(stream, skipinitialspace=True))
+        epochs = [int(row["epoch"]) for row in results]
         report["completed_epochs"] = len(epochs)
         if epochs != list(range(1, args.epochs + 1)):
             raise ValueError(f"expected {args.epochs} consecutive training epochs, got {epochs}")
+        nonfinite_losses = [
+            {"epoch": int(row["epoch"]), "metric": key.strip(), "value": value}
+            for row in results
+            for key, value in row.items()
+            if key.strip().endswith("_loss") and not math.isfinite(float(value))
+        ]
+        report["nonfinite_losses"] = nonfinite_losses
+        if nonfinite_losses:
+            raise ValueError(f"found {len(nonfinite_losses)} non-finite training or validation loss values")
         best = output / "weights/best.pt"
         if not best.is_file():
             raise FileNotFoundError(f"training finished without best weights: {best}")
@@ -332,6 +356,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--device", help="Ultralytics device, e.g. 0 or cpu")
     parser.add_argument("--batch", type=int)
     parser.add_argument("--workers", type=int)
+    parser.add_argument("--lr0", type=float, help="Set the initial learning rate with AdamW")
+    parser.add_argument("--mask-ratio", type=int, choices=(1, 2, 4), help="Training mask downsampling ratio")
+    parser.add_argument("--mosaic", type=float, help="Override the mosaic augmentation probability")
     parser.add_argument(
         "--prepare-only", action="store_true", help="validate dataset without loading/downloading weights"
     )
@@ -348,6 +375,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     for key in ("epochs", "imgsz", "batch", "workers", "device"):
         value = getattr(args, key)
         setattr(args, key, config[key] if value is None else value)
+    for key in ("lr0", "mask_ratio", "mosaic"):
+        if getattr(args, key) is None:
+            setattr(args, key, config.get(key))
+    if args.lr0 is not None and (
+        type(args.lr0) not in (int, float) or not math.isfinite(args.lr0) or args.lr0 <= 0
+    ):
+        parser.error("lr0 must be finite and positive")
+    if args.mask_ratio is not None and (type(args.mask_ratio) is not int or args.mask_ratio not in (1, 2, 4)):
+        parser.error("mask_ratio must be 1, 2, or 4")
+    if args.mosaic is not None and (type(args.mosaic) not in (int, float) or not 0 <= args.mosaic <= 1):
+        parser.error("mosaic must be between 0 and 1")
     for key in ("epochs", "imgsz", "batch", "workers"):
         value = getattr(args, key)
         minimum = 0 if key == "workers" else 1

@@ -10,7 +10,22 @@ import cv2
 import numpy as np
 
 from ev_charging.vision.contracts import FramePacket, intrinsics_signature
-from ev_charging.vision.pipeline import ROOT, PosePipeline, padded_crop, select_detection
+from ev_charging.vision.pipeline import ROOT, PosePipeline
+
+
+def render_hole_overlay(image: np.ndarray, metadata: dict) -> np.ndarray:
+    """Draw measured ellipses in the rectified frame using ROI-relative fit evidence."""
+    overlay = image.copy()
+    x0, y0, x1, y1 = metadata["crop_xyxy"]
+    cv2.rectangle(overlay, (x0, y0), (x1 - 1, y1 - 1), (255, 180, 0), 2, cv2.LINE_AA)
+    for instance in metadata.get("segmentation_diagnostics", {}).get("instances", []):
+        if not instance["fit_valid"]:
+            continue
+        cx, cy = instance["fitted_center"]
+        # The RotatedRect overload takes full axis lengths and the cv2.fitEllipse angle.
+        ellipse = ((cx + x0, cy + y0), tuple(instance["ellipse_axes"]), instance["ellipse_angle"])
+        cv2.ellipse(overlay, ellipse, (0, 255, 120), 2, cv2.LINE_AA)
+    return overlay
 
 
 def main():
@@ -109,8 +124,6 @@ def main():
         metadata = result.get("metadata", {})
         row.update({key: result[key] for key in ("valid", "reason", "quality", "T_camera_target")})
         row["matched_labels"] = result.get("matched_labels", [])
-        # Render actual model masks and measure the frontend independently of calibration gates.
-
         detection = pipeline._detector(image, conf=config["confidence"], verbose=False)[0]
         boxes = [
             {"xyxy": b.xyxy[0].tolist(), "confidence": float(b.conf.item())}
@@ -118,20 +131,12 @@ def main():
             if int(b.cls.item()) == config["target_class"]
         ]
         row["port_boxes"] = boxes
-        if boxes:
-            selected = select_detection(boxes, image.shape, config.get("target_window"))
-            crop, (x0, y0, x1, y1) = padded_crop(image, selected["xyxy"])
-            pred = pipeline._segmenter(
-                crop, conf=pipeline._segmentation_config["confidence"], retina_masks=True, verbose=False
-            )[0]
-            overlay = image.copy()
-            cv2.rectangle(overlay, (x0, y0), (x1, y1), (255, 180, 0), 2)
-            polygons = [] if pred.masks is None else pred.masks.xy
-            for polygon in polygons:
-                pts = np.rint(polygon + [x0, y0]).astype(np.int32)
-                cv2.polylines(overlay, [pts], True, (0, 255, 120), 2)
+        segmentation = metadata.get("segmentation_diagnostics", {})
+        row["masks"] = segmentation.get("mask_count", 0)
+        row["valid_ellipses"] = segmentation.get("fit_valid_count", 0)
+        if "crop_xyxy" in metadata:
+            overlay = render_hole_overlay(image, metadata)
             cv2.imwrite(str(out / f"overlay_{i:02}.jpg"), overlay)
-            row["masks"] = len(polygons)
         row["metadata"] = metadata
         report.append(row)
         print(i, row.get("reason"), len(boxes), row.get("masks"), row.get("matched_labels"), flush=True)
@@ -142,6 +147,7 @@ def main():
                 "rectified_camera": rectified_camera,
                 "frames": report,
                 "pose_mode": "captured frames rectified with SDK intrinsics and replayed offline",
+                "overlay": "valid fitted ellipses on rectified RGB",
             },
             indent=2,
             default=lambda value: value.tolist(),

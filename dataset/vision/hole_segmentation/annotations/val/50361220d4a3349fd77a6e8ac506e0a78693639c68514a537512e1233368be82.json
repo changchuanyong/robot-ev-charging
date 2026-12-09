@@ -1,0 +1,14 @@
+{
+  "image": "dataset/vision/images/historical/50361220d4a3349fd77a6e8ac506e0a78693639c68514a537512e1233368be82.jpg",
+  "image_sha256": "50361220d4a3349fd77a6e8ac506e0a78693639c68514a537512e1233368be82",
+  "width": 1920,
+  "height": 1080,
+  "split": "val",
+  "group_id": "historical_val_unknown_session",
+  "annotation_source": "ai_visual_polygon",
+  "human_reviewed": false,
+  "instances": [],
+  "review_notes": "AI visual review of original-label ROI. Polygons approximate the visible dark inner opening, excluding the surrounding annular rim. Only connector bore apertures are included. Flange mounting holes are outside this connector-bore task. No model predictions were used. Elliptic polygon approximations carry uncertainty at defocused edges. Excluded from segmentation evaluation because complete visible-bore boundaries are uncertain.",
+  "excluded": true,
+  "reason": "Strong defocus and low viewing angle obscure several small aperture boundaries; a complete visible-aperture annotation cannot be determined reliably."
+}

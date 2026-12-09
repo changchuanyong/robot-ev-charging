@@ -1,0 +1,567 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九孔内孔口 · 轮廓复核</title>
+<style>
+:root {color-scheme:dark; font:14px/1.45 system-ui, "Microsoft YaHei", sans-serif; background:#111923; color:#e6edf4}
+* {box-sizing:border-box}
+body {margin:0}
+header {border-bottom:1px solid #34495e; padding:14px 20px 12px}
+h1 {font-size:20px; margin:0 0 5px}
+h2 {font-size:15px; margin:0}
+p {margin:4px 0}
+button, input, select {font:inherit; color:inherit; background:#243242; border:1px solid #4c6075; border-radius:5px; padding:6px 9px; min-height:34px}
+button {cursor:pointer}
+button:hover {background:#34495e}
+button:disabled {opacity:.45; cursor:default}
+button:focus-visible, select:focus-visible, input:focus-visible {outline:2px solid #74ded2; outline-offset:1px}
+button.primary {background:#146c76; border-color:#2996a1}
+.toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:9px}
+#imageSelect {min-width:180px; max-width:100%}
+#progress {margin-left:auto; color:#9fe0cf}
+main {display:grid; grid-template-columns:minmax(0,1fr) 310px; min-height:560px}
+.workspace {min-width:0; padding:12px}
+.canvaswrap {height:clamp(420px, calc(100vh - 185px), 1020px); background:#080d13; border:1px solid #34495e; border-radius:7px; overflow:hidden; position:relative}
+svg {display:block; height:100%; width:100%; touch-action:none; cursor:crosshair}
+svg .contour {fill:transparent; cursor:move; vector-effect:non-scaling-stroke}
+svg text {pointer-events:none; paint-order:stroke; stroke:#0a131a; stroke-width:2.5px; stroke-linejoin:round}
+#drawingHint {position:absolute; left:10px; bottom:10px; padding:5px 8px; pointer-events:none; background:#0a131ae8; border-radius:4px}
+#imageInfo {margin:0 0 6px; color:#b6c8da}
+aside {padding:12px; border-left:1px solid #34495e}
+fieldset {border:0; border-top:1px solid #34495e; margin:10px 0; padding:10px 0 0; min-width:0}
+legend {padding-right:8px}
+#points {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin:8px 0}
+.point {padding:5px 4px; text-align:center; min-width:0; white-space:nowrap}
+.point.active {border-color:#75e8dc; background:#234950}
+.point small {display:block; color:#b9c7d5; font-size:11px}
+.point.visible small {color:#78e1ca}
+.point.occluded small {color:#c9b5ee}
+.point.uncertain small, .notice {color:#ffd087}
+.fields {display:grid; grid-template-columns:1fr 1fr; gap:5px 8px; margin:6px 0}
+.fields label, .wide {display:grid; gap:2px}
+.fields input, .wide input, .wide select {width:100%; min-width:0}
+.actions {display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+.muted {color:#abc0d1}
+.note {font-size:12px}
+#message {position:sticky; bottom:0; background:#111923; z-index:2; border-top:1px solid #34495e; padding:8px 20px; color:#a6dbec}
+#message.error {color:#ffbbbb}
+details {margin-top:8px}
+pre {font:12px/1.35 ui-monospace, monospace; color:#c3d5e6; white-space:pre-wrap; margin:6px 0}
+@media (max-width:850px) {
+  main {grid-template-columns:1fr}
+  .canvaswrap {height:60vh; min-height:270px}
+  aside {border-left:0; border-top:1px solid #34495e}
+  #progress {margin-left:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>九孔内孔口 · 轮廓复核</h1>
+  <p class="muted">校正可见内孔口的椭圆边界。橙色是待核对的轮廓，青色是本次编辑或已确认的轮廓。</p>
+  <div class="toolbar">
+    <select id="filter" aria-label="筛选图片">
+      <option value="pending">待复核</option><option value="val">验证图</option><option value="all">全部</option>
+    </select>
+    <button id="prev">上一张</button><select id="imageSelect" aria-label="选择图片"></select><button id="next">下一张</button>
+    <button id="fit">适应画布</button><button id="zoomIn" aria-label="放大">放大</button><button id="zoomOut" aria-label="缩小">缩小</button>
+    <label><input type="checkbox" id="showEllipses" checked> 显示轮廓</label><span id="progress"></span>
+  </div>
+</header>
+<main>
+  <section class="workspace">
+    <div id="imageInfo"></div>
+    <div class="canvaswrap">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="充电口图像和孔口椭圆">
+        <image id="photo"></image><g id="overlays"></g><g id="guides" pointer-events="none"></g>
+      </svg>
+      <div id="drawingHint" hidden></div>
+    </div>
+    <p class="muted note">滚轮缩放 · Shift 或中键拖动画面 · 拖动现有轮廓移中心 · 数字 1–9 选孔 · ←/→ 切图</p>
+  </section>
+  <aside>
+    <h2 id="reviewState"></h2>
+    <p id="reason" class="muted note"></p>
+    <div id="points"></div>
+    <fieldset id="ellipseTools">
+      <legend id="activeLabel"></legend>
+      <label class="wide">可见性
+        <select id="visibility">
+          <option value="unset">未标注</option><option value="visible">可见</option>
+          <option value="occluded">遮挡或出画</option><option value="uncertain">不确定</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button id="draw" class="primary">三点描椭圆</button><button id="clear">清除</button><button id="nextPoint">下一孔</button>
+      </div>
+      <div class="fields">
+        <label>中心 X<input id="cx" type="number" step="0.1"></label>
+        <label>中心 Y<input id="cy" type="number" step="0.1"></label>
+        <label>轴全长<input id="width" type="number" min="1" step="0.1"></label>
+        <label>另一轴全长<input id="height" type="number" min="1" step="0.1"></label>
+        <label>角度（°）<input id="angle" type="number" step="1"></label>
+      </div>
+      <button id="apply">应用数值</button>
+      <details>
+        <summary>孔名与轮廓定义</summary>
+        <pre>S_neg      CC2      S_pos
+           CC1
+DC_neg              DC_pos
+A_neg       PE      A_pos</pre>
+        <p class="muted note">孔名按接口朝向识别。椭圆贴住孔口内缘，安装孔与管壁外圈不标。角度从画面 X 轴顺时针量，坐标单位是裁剪图像素。</p>
+      </details>
+    </fieldset>
+    <fieldset id="reviewTools">
+      <legend>保存</legend>
+      <label class="wide">复核人<input id="reviewer" autocomplete="name" maxlength="100"></label>
+      <div class="actions"><button id="save">保存草稿</button><button id="confirm" class="primary">确认本图</button></div>
+      <p class="muted note">确认前，九个孔都要明确为可见或遮挡。暂不确定时可以保存草稿。</p>
+      <details id="exclusion">
+        <summary>整图无法标注</summary>
+        <label class="wide">排除原因<input id="exclusionReason" placeholder="例如：严重失焦" maxlength="300"></label>
+        <button id="exclude">确认排除本图</button>
+      </details>
+    </fieldset>
+  </aside>
+</main>
+<div id="message" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const bootstrap = __HOLE_REVIEW_BOOTSTRAP__;
+const labels = ["S_neg", "CC2", "S_pos", "CC1", "DC_neg", "DC_pos", "A_neg", "PE", "A_pos"];
+const fields = ["cx", "cy", "width", "height", "angle"];
+const statusText = {unset: "未标注", visible: "可见", occluded: "遮挡 / 出画", uncertain: "不确定"};
+const $ = id => document.getElementById(id);
+const items = bootstrap.items;
+const canvas = $("canvas");
+const photo = $("photo");
+let queue = [], index = null, labelIndex = 0, view = null, drawPoints = null, drag = null;
+let dirty = false, busy = false;
+const current = () => index === null ? null : items[index];
+const activeLabel = () => labels[labelIndex];
+const dimensions = () => {
+  const [x0, y0, x1, y1] = current().roi_bbox_xyxy;
+  return [x1 - x0, y1 - y0];
+};
+const isFinal = row => ["reviewed", "excluded"].includes(row.review_status);
+const round = value => Math.round(value * 100) / 100;
+const svg = (tag, attrs) => {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+};
+for (const item of items) {
+  item.holes ??= {};
+  for (const label of labels) item.holes[label] ??= {status: "unset"};
+  item.edited = new Set();
+}
+
+function message(text, error = false) {
+  $("message").textContent = text;
+  $("message").classList.toggle("error", error);
+}
+
+function reviewer() {
+  return $("reviewer").value.trim();
+}
+
+try { $("reviewer").value = localStorage.getItem("ev-hole-ellipse-reviewer") || ""; } catch {}
+$("reviewer").onchange = () => {
+  try { localStorage.setItem("ev-hole-ellipse-reviewer", reviewer()); } catch {}
+};
+
+function selectedHole() {
+  return current().holes[activeLabel()];
+}
+
+function renderQueue() {
+  const filter = $("filter").value;
+  queue = items.flatMap((item, i) => (
+    filter === "all" || (filter === "val" && item.split === "val") || (filter === "pending" && !isFinal(item))
+  ) ? [i] : []);
+  $("imageSelect").replaceChildren(...queue.map((i, position) => {
+    const row = items[i], option = document.createElement("option");
+    option.value = String(i);
+    const status = row.review_status === "reviewed" ? " · 已确认" : row.review_status === "excluded" ? " · 已排除" : "";
+    option.textContent = (position + 1) + " · " + row.split + " · " + row.image_sha256.slice(0, 10) + status;
+    return option;
+  }));
+  const reviewed = items.filter(item => item.review_status === "reviewed").length;
+  const excluded = items.filter(item => item.review_status === "excluded").length;
+  $("progress").textContent = "已确认 " + reviewed + " / " + items.length + " · 排除 " + excluded;
+}
+
+function renderEditor() {
+  const row = current();
+  const position = queue.indexOf(index);
+  $("imageSelect").value = row ? String(index) : "";
+  $("imageSelect").disabled = !queue.length || busy;
+  $("prev").disabled = position <= 0 || busy;
+  $("next").disabled = position < 0 || position + 1 >= queue.length || busy;
+  $("ellipseTools").disabled = $("reviewTools").disabled = !row || busy;
+  $("filter").disabled = busy;
+  if (!row) {
+    $("imageInfo").textContent = "";
+    $("reviewState").textContent = "当前筛选没有图片";
+    $("reason").textContent = "";
+    $("points").replaceChildren();
+    $("activeLabel").textContent = "";
+    return;
+  }
+  const [width, height] = dimensions();
+  $("imageInfo").textContent = (position + 1) + " / " + queue.length + " · " + row.split + " · " + row.image_sha256.slice(0, 12) + " · " + width + " × " + height;
+  $("reviewState").textContent = dirty ? "有未保存的修改" :
+    row.review_status === "reviewed" ? "已人工确认" : row.review_status === "excluded" ? "本图已排除" : "待复核";
+  $("reason").textContent = row.review_status === "excluded" ? (row.exclusion_reason || row.reason || "") : (row.reason || "");
+  $("points").replaceChildren(...labels.map((label, i) => {
+    const btn = document.createElement("button"), status = row.holes[label].status;
+    btn.className = "point " + status + (i === labelIndex ? " active" : "");
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", String(i === labelIndex));
+    btn.textContent = (i + 1) + " " + label;
+    const text = document.createElement("small");
+    text.textContent = statusText[status] || statusText.unset;
+    btn.append(text);
+    btn.onclick = () => selectLabel(i);
+    return btn;
+  }));
+  const hole = selectedHole();
+  $("activeLabel").textContent = activeLabel();
+  $("visibility").value = hole.status;
+  for (const key of fields) $(key).value = hole.ellipse ? round(hole.ellipse[key]) : "";
+}
+
+function renderOverlay() {
+  const row = current();
+  const overlay = $("overlays");
+  overlay.replaceChildren();
+  if (row && $("showEllipses").checked) {
+    const scale = screenUnit();
+    for (const label of labels) {
+      const hole = row.holes[label], e = hole.ellipse;
+      if (hole.status !== "visible" || !e) continue;
+      const selected = label === activeLabel();
+      const color = row.edited.has(label) || row.review_status === "reviewed" ? "#68e6ce" : "#ffb96d";
+      const contour = svg("ellipse", {cx:e.cx, cy:e.cy, rx:e.width/2, ry:e.height/2,
+        transform:"rotate(" + e.angle + " " + e.cx + " " + e.cy + ")",
+        stroke:color, "stroke-width":selected ? 2.8 : 1.7, class:"contour", "data-label":label});
+      const center = svg("circle", {cx:e.cx, cy:e.cy, r:2.5*scale, fill:color, "pointer-events":"none"});
+      const caption = svg("text", {x:e.cx+6*scale, y:e.cy-5*scale, fill:color, "font-size":12*scale});
+      caption.style.strokeWidth = String(2.5 * scale);
+      caption.textContent = label;
+      overlay.append(contour, center, caption);
+    }
+  }
+  renderGuides();
+}
+
+function renderGuides() {
+  const guides = $("guides");
+  guides.replaceChildren();
+  $("drawingHint").hidden = drawPoints === null;
+  $("draw").textContent = drawPoints === null ? "三点描椭圆" : "取消描绘";
+  if (drawPoints === null) return;
+  $("drawingHint").textContent = ["点击孔口中心", "沿孔口长轴点击边界", "沿短轴点击边界"][drawPoints.length];
+  const scale = screenUnit();
+  for (const p of drawPoints) guides.append(svg("circle", {cx:p.x, cy:p.y, r:4*scale, fill:"#68e6ce"}));
+  if (drawPoints.length === 2) {
+    const [a,b] = drawPoints;
+    guides.prepend(svg("line", {x1:a.x, y1:a.y, x2:b.x, y2:b.y, stroke:"#68e6ce", "vector-effect":"non-scaling-stroke"}));
+  }
+}
+
+function setView(next) {
+  view = next;
+  canvas.setAttribute("viewBox", [view.x, view.y, view.width, view.height].join(" "));
+  renderOverlay();
+}
+
+function fit() {
+  if (!current()) return;
+  const [width, height] = dimensions();
+  setView({x:0, y:0, width, height});
+}
+
+function screenUnit() {
+  return 1 / Math.max(canvas.getScreenCTM()?.a || 1, 0.0001);
+}
+
+function toImage(x, y) {
+  const matrix = canvas.getScreenCTM();
+  return matrix ? new DOMPoint(x, y).matrixTransform(matrix.inverse()) : null;
+}
+
+function zoom(factor, clientX, clientY) {
+  if (!view || !current()) return;
+  const [width] = dimensions();
+  const anchor = toImage(clientX, clientY);
+  if (!anchor) return;
+  const nextWidth = Math.min(1.3 * width, Math.max(width / 12, view.width * factor));
+  const k = nextWidth / view.width;
+  setView({x:anchor.x - (anchor.x - view.x) * k, y:anchor.y - (anchor.y - view.y) * k,
+    width:nextWidth, height:view.height * k});
+}
+
+function zoomCentered(factor) {
+  const rect = canvas.getBoundingClientRect();
+  zoom(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+}
+
+function changeImage(next) {
+  index = next;
+  labelIndex = 0;
+  drawPoints = drag = null;
+  dirty = false;
+  const row = current();
+  $("exclusionReason").value = row?.exclusion_reason || "";
+  $("exclusion").open = false;
+  if (row) {
+    const [width, height] = dimensions();
+    photo.setAttribute("width", width);
+    photo.setAttribute("height", height);
+    photo.setAttribute("href", "/image/" + row.image_sha256);
+    fit();
+  } else {
+    photo.removeAttribute("href");
+    view = null;
+    renderOverlay();
+  }
+  renderEditor();
+}
+
+function selectLabel(i) {
+  if (!current() || busy) return;
+  labelIndex = i;
+  drawPoints = null;
+  renderEditor();
+  renderOverlay();
+}
+
+function editHole(value) {
+  current().holes[activeLabel()] = value;
+  current().edited.add(activeLabel());
+  dirty = true;
+  renderEditor();
+  renderOverlay();
+}
+
+function checkEllipse(e) {
+  if (!fields.every(key => Number.isFinite(e[key])) || e.width < 1 || e.height < 1) {
+    return "需要填写有效中心、轴长和角度；轴长至少为 1 像素。";
+  }
+  const [width, height] = dimensions();
+  const angle = e.angle * Math.PI / 180;
+  const rx = Math.hypot(e.width/2 * Math.cos(angle), e.height/2 * Math.sin(angle));
+  const ry = Math.hypot(e.width/2 * Math.sin(angle), e.height/2 * Math.cos(angle));
+  if (e.cx-rx < 0 || e.cy-ry < 0 || e.cx+rx > width-1 || e.cy+ry > height-1) {
+    return "椭圆超出裁剪图。孔口出画时请选择遮挡或出画。";
+  }
+  return "";
+}
+
+function applyEllipse(e) {
+  const ellipse = Object.fromEntries(fields.map(key => [key,round(e[key])]));
+  const error = checkEllipse(ellipse);
+  if (error) { message(error, true); return false; }
+  editHole({status:"visible", ellipse});
+  message(activeLabel() + " 轮廓已编辑。");
+  return true;
+}
+
+function drawClick(p) {
+  const [width, height] = dimensions();
+  if (p.x < 0 || p.y < 0 || p.x >= width || p.y >= height) return;
+  if (drawPoints.length < 2) {
+    if (drawPoints.length === 1 && Math.hypot(p.x-drawPoints[0].x, p.y-drawPoints[0].y) < .5) {
+      message("请将第二点放到长轴方向的孔口边界。", true);
+      return;
+    }
+    drawPoints.push(p);
+    renderGuides();
+    return;
+  }
+  const [c,a] = drawPoints;
+  const dx = a.x - c.x, dy = a.y - c.y, major = Math.hypot(dx,dy);
+  const minor = Math.abs((p.y-c.y)*dx - (p.x-c.x)*dy) / major;
+  const ellipse = {cx:c.x, cy:c.y, width:2*major, height:2*minor, angle:Math.atan2(dy,dx)*180/Math.PI};
+  if (applyEllipse(ellipse)) {
+    drawPoints = null;
+    renderGuides();
+  }
+}
+
+async function save(status) {
+  if (!current() || busy) return false;
+  const row = current();
+  const name = reviewer();
+  if (status !== "draft" && !name) {
+    message("请填写复核人。", true); $("reviewer").focus(); return false;
+  }
+  if (status === "reviewed") {
+    const missing = labels.filter(label => !["visible", "occluded"].includes(row.holes[label].status));
+    if (missing.length) { message("请确认孔口状态 " + missing.join("、"), true); return false; }
+  }
+  const exclusionReason = $("exclusionReason").value.trim();
+  if (status === "excluded" && !exclusionReason) {
+    message("请填写排除原因。", true); $("exclusionReason").focus(); return false;
+  }
+  if (status !== "excluded") {
+    for (const label of labels) {
+      const h = row.holes[label];
+      if (h.status !== "visible") continue;
+      const problem = !h.ellipse ? "缺少轮廓" : checkEllipse(h.ellipse);
+      if (problem) { message(label + " " + problem, true); return false; }
+    }
+  }
+  const body = {image_sha256:row.image_sha256, holes:row.holes, reviewer:name,
+    review_status:status, revision:row.revision, exclusion_reason:status === "excluded" ? exclusionReason : ""};
+  busy = true;
+  renderEditor();
+  try {
+    const response = await fetch("/api/save", {
+      method:"POST", headers:{"Content-Type":"application/json", "X-Review-Token":bootstrap.token},
+      body:JSON.stringify(body)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.saved) throw Error(result.error || "写入失败");
+    row.revision = result.revision ?? row.revision;
+    row.review_status = status;
+    row.reviewer = name;
+    row.exclusion_reason = body.exclusion_reason;
+    dirty = false;
+    const position = queue.indexOf(index);
+    renderQueue();
+    if (!queue.includes(index)) changeImage(queue[Math.min(position, queue.length-1)] ?? null);
+    renderOverlay();
+    message(status === "reviewed" ? "已保存人工复核。" : status === "excluded" ? "已保存排除记录。" : "已保存草稿。");
+    return true;
+  } catch (error) {
+    message("保存失败：" + error.message, true);
+    return false;
+  } finally {
+    busy = false;
+    renderEditor();
+  }
+}
+
+async function navigate(next) {
+  if (busy || !queue.includes(next) || index === next) return;
+  if (dirty && !await save("draft")) return;
+  changeImage(next);
+  message("已加载图像。");
+}
+
+function step(stepSize) {
+  navigate(queue[queue.indexOf(index) + stepSize]);
+}
+
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("imageSelect").onchange = () => navigate(Number($("imageSelect").value));
+let filterValue = $("filter").value;
+$("filter").onchange = async () => {
+  const nextFilter = $("filter").value;
+  $("filter").value = filterValue;
+  if (dirty && !await save("draft")) return;
+  $("filter").value = filterValue = nextFilter;
+  renderQueue();
+  if (!queue.includes(index)) changeImage(queue[0] ?? null);
+  else renderEditor();
+};
+$("fit").onclick = fit;
+$("zoomIn").onclick = () => zoomCentered(1/1.25);
+$("zoomOut").onclick = () => zoomCentered(1.25);
+$("showEllipses").onchange = renderOverlay;
+$("draw").onclick = () => {
+  drawPoints = drawPoints === null ? [] : null;
+  renderGuides();
+};
+$("clear").onclick = () => { drawPoints = null; editHole({status:"unset"}); };
+$("nextPoint").onclick = () => selectLabel((labelIndex + 1) % labels.length);
+$("visibility").onchange = () => {
+  const status = $("visibility").value;
+  if (status === "visible" && !selectedHole().ellipse) {
+    $("visibility").value = selectedHole().status;
+    drawPoints = [];
+    renderGuides();
+    message("在图中描出可见孔口，或填入椭圆参数。");
+    return;
+  }
+  drawPoints = null;
+  editHole(status === "visible" ? {...selectedHole(), status} : {status});
+};
+$("apply").onclick = () => {
+  const ellipse = Object.fromEntries(fields.map(key => [key,$(key).valueAsNumber]));
+  if (applyEllipse(ellipse)) { drawPoints = null; renderGuides(); }
+};
+$("save").onclick = () => save("draft");
+$("confirm").onclick = () => save("reviewed");
+$("exclude").onclick = () => save("excluded");
+
+canvas.addEventListener("wheel", event => {
+  event.preventDefault();
+  zoom(event.deltaY < 0 ? 1/1.2 : 1.2, event.clientX, event.clientY);
+}, {passive:false});
+canvas.addEventListener("pointerdown", event => {
+  if (!current() || busy || (event.button !== 0 && event.button !== 1)) return;
+  const start = toImage(event.clientX, event.clientY);
+  if (!start) return;
+  const pan = event.shiftKey || event.button === 1;
+  const label = !pan && drawPoints === null ? event.target.dataset.label : null;
+  if (label) selectLabel(labels.indexOf(label));
+  drag = {start, pan, label, id:event.pointerId, imageIndex:index, base:{...view},
+    clientX:event.clientX, clientY:event.clientY, unit:screenUnit(),
+    ellipse:label ? {...selectedHole().ellipse} : null, moved:false};
+  canvas.setPointerCapture(event.pointerId);
+  event.preventDefault();
+});
+canvas.addEventListener("pointermove", event => {
+  if (!drag || drag.id !== event.pointerId || drag.imageIndex !== index) return;
+  const dx = event.clientX - drag.clientX, dy = event.clientY - drag.clientY;
+  if (Math.hypot(dx,dy) > 2) drag.moved = true;
+  if (drag.pan && drag.moved) {
+    setView({...drag.base, x:drag.base.x-dx*drag.unit, y:drag.base.y-dy*drag.unit});
+  } else if (drag.label && drag.moved) {
+    const e = {...drag.ellipse, cx:drag.ellipse.cx+dx*drag.unit, cy:drag.ellipse.cy+dy*drag.unit};
+    if (!checkEllipse(e)) {
+      current().holes[drag.label] = {status:"visible", ellipse:e};
+      current().edited.add(drag.label);
+      dirty = true;
+      renderOverlay();
+    }
+  }
+});
+canvas.addEventListener("pointerup", event => {
+  if (!drag || drag.id !== event.pointerId) return;
+  const previous = drag;
+  drag = null;
+  if (previous.label && previous.moved) {
+    const e = selectedHole().ellipse;
+    if (e) editHole({status:"visible", ellipse:Object.fromEntries(fields.map(key => [key,round(e[key])]))});
+  } else if (!previous.pan && !previous.moved && drawPoints !== null) {
+    const point = toImage(event.clientX, event.clientY);
+    if (point) drawClick(point);
+  }
+});
+canvas.addEventListener("pointercancel", () => { drag = null; renderEditor(); });
+window.addEventListener("beforeunload", event => {
+  if (dirty || busy) { event.preventDefault(); event.returnValue = ""; }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && drawPoints !== null) { drawPoints = null; renderGuides(); return; }
+  if (["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName) || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (/^[1-9]$/.test(event.key)) selectLabel(Number(event.key)-1);
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+new ResizeObserver(renderOverlay).observe(canvas);
+renderQueue();
+changeImage(queue[0] ?? null);
+message(queue.length ? "选择孔位后检查内缘，可拖动现有轮廓或用三个点重画。" : "当前没有待复核图像。");
+</script>
+</body>
+</html>
