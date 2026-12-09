@@ -7,7 +7,7 @@
   "width": 1920,
   "height": 1080,
   "date": "historical",
-  "status": "ready",
+  "status": "excluded",
   "sources": [
     {
       "path": "C:\\Users\\admin\\Desktop\\doc\\毕业设计\\robot-ev-charging\\yolo_port\\images\\val\\val_port_0011.jpg",
@@ -24,8 +24,8 @@
     }
   ],
   "created_at": "2026-10-30T09:39:21.271424+00:00",
-  "annotation_source": "existing_yolo_port_label",
-  "human_reviewed": false,
+  "annotation_source": "human_ellipse_review_20261209",
+  "human_reviewed": true,
   "label_candidates": [
     {
       "label_text": "0 0.496615 0.549537 0.305729 0.456481\n",
@@ -46,6 +46,19 @@
       ]
     }
   ],
-  "annotation_history": [],
-  "updated_at": "2026-10-30T11:00:35.565835+00:00"
+  "annotation_history": [
+    {
+      "status": "ready",
+      "label_sha256": "1ffa20e7bf58f8f83952dcf74a59d485af7f1fb035bfc39360bd5b60c68da0b6",
+      "annotation_source": "existing_yolo_port_label",
+      "human_reviewed": false,
+      "exclusion_reason": null,
+      "image_available": true,
+      "label_available": true,
+      "label_text": "0 0.496615 0.549537 0.305729 0.456481\n",
+      "changed_at": "2026-12-09T07:34:47.429023+00:00"
+    }
+  ],
+  "updated_at": "2026-12-09T07:34:47.429023+00:00",
+  "exclusion_reason": "模糊"
 }

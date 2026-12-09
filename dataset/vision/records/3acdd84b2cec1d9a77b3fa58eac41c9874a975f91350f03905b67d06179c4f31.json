@@ -7,7 +7,7 @@
   "width": 1920,
   "height": 1080,
   "date": "2026-11-02",
-  "status": "ready",
+  "status": "excluded",
   "sources": [
     {
       "kind": "realsense_rgb_capture",
@@ -109,7 +109,7 @@
     }
   ],
   "created_at": "2026-11-02T00:56:01.112886+00:00",
-  "annotation_source": "human_local_box_review",
+  "annotation_source": "human_ellipse_review_20261209",
   "human_reviewed": true,
   "label_candidates": [
     {
@@ -133,6 +133,17 @@
       "image_available": true,
       "label_available": false,
       "changed_at": "2026-11-02T01:06:28.254216+00:00"
+    },
+    {
+      "status": "ready",
+      "label_sha256": "e04f069a8cbcd8ca99e078ecd87bee198991f8305fb86231fcd25942c7f6d8f2",
+      "annotation_source": "human_local_box_review",
+      "human_reviewed": true,
+      "exclusion_reason": null,
+      "image_available": true,
+      "label_available": true,
+      "label_text": "0 0.6923415184 0.4747441751 0.1790121078 0.2426329154\n",
+      "changed_at": "2026-12-09T07:34:46.993311+00:00"
     }
   ],
   "box_suggestions": [
@@ -266,6 +277,6 @@
       "status": "verified"
     }
   ],
-  "updated_at": "2026-11-02T01:06:28.255714+00:00",
-  "exclusion_reason": null
+  "updated_at": "2026-12-09T07:34:46.993311+00:00",
+  "exclusion_reason": "模糊"
 }

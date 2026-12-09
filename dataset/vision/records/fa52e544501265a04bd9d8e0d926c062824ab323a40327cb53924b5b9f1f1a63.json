@@ -7,7 +7,7 @@
   "width": 1280,
   "height": 720,
   "date": "2026-10-30",
-  "status": "ready",
+  "status": "excluded",
   "sources": [
     {
       "path": "C:\\Users\\admin\\Desktop\\doc\\毕业设计\\robot-ev-charging\\artifacts\\d415_preview\\20261030T031316Z_fa95e685f141415595a6d1bbf4da3b24\\images\\frame_000013.png",
@@ -39,8 +39,8 @@
     }
   ],
   "created_at": "2026-10-30T09:39:21.656764+00:00",
-  "annotation_source": "assistant_visual_review",
-  "human_reviewed": false,
+  "annotation_source": "human_ellipse_review_20261209",
+  "human_reviewed": true,
   "label_candidates": [
     {
       "label_text": "0 0.73789063 0.75486111 0.47734375 0.49027778\n",
@@ -61,8 +61,20 @@
       ]
     }
   ],
-  "annotation_history": [],
-  "updated_at": "2026-10-31T07:02:59.707929+00:00",
+  "annotation_history": [
+    {
+      "status": "ready",
+      "label_sha256": "6b8fca15998841c8342fd7fe61d4713f4164fa006644602477b712e1a145d177",
+      "annotation_source": "assistant_visual_review",
+      "human_reviewed": false,
+      "exclusion_reason": null,
+      "image_available": true,
+      "label_available": true,
+      "label_text": "0 0.73789063 0.75486111 0.47734375 0.49027778\n",
+      "changed_at": "2026-12-09T07:34:47.435022+00:00"
+    }
+  ],
+  "updated_at": "2026-12-09T07:34:47.435022+00:00",
   "depth": {
     "schema_version": 1,
     "file": "depth/2026-10-30/fa52e544501265a04bd9d8e0d926c062824ab323a40327cb53924b5b9f1f1a63.png",
@@ -111,5 +123,6 @@
       "file": null,
       "status": "missing"
     }
-  ]
+  ],
+  "exclusion_reason": "模糊"
 }
