@@ -116,6 +116,7 @@ class Gemini2Probe:
             "rectified_camera": self.rectified_camera,
             "frames": frames,
             "pose_mode": pose_mode,
+            "geometry_reference": self.pipeline.geometry_source,
             "overlay": "valid fitted ellipses on rectified RGB",
         }
         if mode is not None:

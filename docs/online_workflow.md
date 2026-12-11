@@ -182,6 +182,8 @@ python -m ev_charging.vision.locate.gemini2_probe --output artifacts/hole_segmen
 
 将接口居中，镜头尽量正对孔面，确保九孔均可见。程序从 Gemini 2 采集 1280×720 RGB，使用 SDK 内参校正畸变，再执行接口检测、逐孔分割、椭圆拟合、孔位对应和 PnP。输出目录需为新目录，其中包含采集图、掩膜叠加图、内参和逐帧报告。采集与离线位姿诊断使用设备内参，控制有效状态仍需独立标定和验收。
 
-实拍近距离验证中，15 帧全部检出 9 个掩膜，11 帧解出含 9 个内点的诊断位姿。其余 4 帧只有 8 个掩膜通过椭圆拟合，最终未建立可用的对应关系。成功帧的重投影 RMS 为 2.77–3.13 px。
+Gemini 2 默认诊断配置使用三层孔口模型 `config/geometry_cad_socket_openings.json`，`report.json` 记录所加载的几何版本。三层模型尚未通过实物测量与独立位姿验证，不发布控制位姿；正式 RealSense 配置保持不变。参见 [离线几何对照](gemini2_pnp_ab.md)。
+
+旧版平面模型的实拍近距离诊断中，15 帧全部检出 9 个掩膜，11 帧解出含 9 个内点的诊断位姿。其余 4 帧只有 8 个掩膜通过椭圆拟合，最终未建立可用的对应关系。成功帧的重投影 RMS 为 2.77–3.13 px。
 
 训练数据见 [dataset.yaml](../dataset/vision/hole_segmentation/dataset.yaml)，使用 `python -m ev_charging.training.train_holes --data dataset/vision/hole_segmentation/dataset.yaml` 可复训。开发验证集使用 AI 标注。

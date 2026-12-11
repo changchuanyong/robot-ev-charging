@@ -18,7 +18,7 @@
   "model_registry": "config/vision_model.json",
   "observed_layout_prior": "config/observed_layout_prior.json",
   "model_points": "config/charging_port_model.csv",
-  "geometry_reference": null,
+  "geometry_reference": "config/geometry_cad_socket_openings.json",
   "target_id": "connector_1",
   "target_class": 0,
   "target_window": null,

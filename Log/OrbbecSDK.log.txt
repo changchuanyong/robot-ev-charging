@@ -1,0 +1,1342 @@
+[12/09 14:14:34.645892][info][79080][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 14:14:34.723039][info][79080][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 14:14:34.723044][info][79080][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:14:34.723050][info][79080][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 14:14:35.736516][info][79080][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 14:14:35.736541][info][79080][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:14:35.736854][warning][79080][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 14:14:35.737062][warning][79080][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 14:14:35.788880][error][79080][WinHelpers.cpp:83] MFCreateDeviceSource(deviceAttrs_, &source) returned: HResult 0x80070005: "拒绝访问。"
+[12/09 14:14:35.788924][warning][79080][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: WinHelpers.cpp(84)
+ - msg: MFCreateDeviceSource(deviceAttrs_, &source) returned: HResult 0x80070005: "拒绝访问。"
+ - type: PLATFORM
+ - status: 1
+[12/09 14:14:35.788978][warning][79080][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: Protocol.cpp(66)
+ - msg: Request failed, statusCode: 2, msg: Send control transfer failed!, propertyId: 1000
+ - type: IO
+ - status: 1000
+[12/09 14:15:26.461486][info][35216][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 14:15:26.537257][info][35216][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 14:15:26.537264][info][35216][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:15:26.537271][info][35216][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 14:15:27.564496][info][35216][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 14:15:27.564514][info][35216][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:15:27.564658][warning][35216][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 14:15:27.564684][warning][35216][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 14:15:28.068775][info][35216][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 14:15:28.068904][info][35216][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1C864AB53B0
+[12/09 14:15:28.251541][info][35216][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 14:15:28.267146][info][35216][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 14:15:28.267166][info][35216][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 14:15:28.267176][info][35216][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 14:15:28.267180][info][35216][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 14:15:28.324167][info][35216][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 14:15:28.324173][info][35216][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 14:15:28.472417][info][81788][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 14:15:30.373753][info][35216][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 14:15:30.373771][info][35216][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 14:15:30.373780][info][35216][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 14:15:30.463213][info][35216][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 14:15:30.463533][info][35216][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 14:15:30.463535][info][35216][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 14:15:30.479197][info][35216][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 14:15:32.289570][info][35216][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1C864AB53B0
+[12/09 14:15:32.289675][info][35216][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 14:16:29.330686][info][41004][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 14:16:29.407103][info][41004][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 14:16:29.407110][info][41004][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:16:29.407116][info][41004][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 14:16:30.437090][info][41004][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 14:16:30.437107][info][41004][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:16:30.437259][warning][41004][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 14:16:30.437284][warning][41004][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 14:16:30.922370][info][41004][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 14:16:30.922479][info][41004][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1F877A4B8C0
+[12/09 14:16:31.099299][info][41004][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 14:16:31.114956][info][41004][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 14:16:31.114969][info][41004][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 14:16:31.114976][info][41004][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 14:16:31.114980][info][41004][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 14:16:31.169382][info][41004][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 14:16:31.169387][info][41004][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 14:16:31.296438][info][17968][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 14:16:33.197996][info][41004][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 14:16:33.198014][info][41004][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 14:16:33.198023][info][41004][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 14:16:33.290042][info][41004][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 14:16:33.290414][info][41004][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 14:16:33.290416][info][41004][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 14:16:33.306020][info][41004][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 14:16:35.504071][info][41004][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1F877A4B8C0
+[12/09 14:16:35.504167][info][41004][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 14:17:06.199530][info][27052][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 14:17:06.275974][info][27052][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 14:17:06.275980][info][27052][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:17:06.275984][info][27052][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 14:17:07.304494][info][27052][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 14:17:07.304521][info][27052][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:17:07.304729][warning][27052][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 14:17:07.304770][warning][27052][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 14:17:07.788806][info][27052][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 14:17:07.788917][info][27052][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x26E9B6822F0
+[12/09 14:17:07.967244][info][27052][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 14:17:07.983038][info][27052][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 14:17:07.983057][info][27052][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 14:17:07.983065][info][27052][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 14:17:07.983069][info][27052][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 14:17:08.035387][info][27052][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 14:17:08.035392][info][27052][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 14:17:08.196153][info][36244][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 14:17:10.198036][info][27052][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 14:17:10.198053][info][27052][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 14:17:10.198062][info][27052][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 14:17:10.286168][info][27052][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 14:17:10.286759][info][27052][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 14:17:10.286766][info][27052][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 14:17:10.302113][info][27052][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 14:17:12.686978][info][27052][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x26E9B6822F0
+[12/09 14:17:12.687086][info][27052][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 14:18:05.066749][info][9744][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 14:18:05.141546][info][9744][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 14:18:05.141551][info][9744][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:18:05.141555][info][9744][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 14:18:06.150048][info][9744][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 14:18:06.150065][info][9744][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 14:18:06.150206][warning][9744][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 14:18:06.150233][warning][9744][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 14:18:06.634006][info][9744][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 14:18:06.634111][info][9744][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x16DB9BD8130
+[12/09 14:18:06.812100][info][9744][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 14:18:06.827783][info][9744][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 14:18:06.827806][info][9744][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 14:18:06.827818][info][9744][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 14:18:06.827824][info][9744][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 14:18:06.880050][info][9744][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 14:18:06.880055][info][9744][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 14:18:07.005965][info][74260][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 14:18:08.906989][info][9744][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 14:18:08.907012][info][9744][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 14:18:08.907024][info][9744][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 14:18:09.021818][info][9744][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 14:18:09.022241][info][9744][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 14:18:09.022244][info][9744][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 14:18:09.037872][info][9744][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 14:18:11.603383][info][9744][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x16DB9BD8130
+[12/09 14:18:11.603478][info][9744][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 15:33:26.875980][info][47652][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 15:33:26.957299][info][47652][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 15:33:26.957305][info][47652][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:33:26.957309][info][47652][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 15:33:27.985936][info][47652][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 15:33:27.985959][info][47652][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:33:27.987966][warning][47652][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 15:33:27.988002][warning][47652][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 15:33:28.513231][info][47652][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 15:33:28.514261][info][47652][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x299EFF4FE30
+[12/09 15:33:28.699146][info][47652][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 15:33:28.714445][info][47652][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 15:33:28.714470][info][47652][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:33:28.714478][info][47652][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 15:33:28.714483][info][47652][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:33:28.770217][info][47652][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 15:33:28.770226][info][47652][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 15:33:28.896089][info][45696][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 15:33:30.797532][info][47652][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 15:33:30.797552][info][47652][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 15:33:30.797565][info][47652][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 15:33:30.929528][info][47652][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 15:33:30.929928][info][47652][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 15:33:30.929931][info][47652][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 15:33:30.945503][info][47652][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 15:33:32.828525][info][47652][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x299EFF4FE30
+[12/09 15:33:32.829266][info][47652][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 15:43:22.133461][info][24208][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 15:43:22.211639][info][24208][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 15:43:22.211645][info][24208][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:43:22.211649][info][24208][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 15:43:23.232896][info][24208][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 15:43:23.232921][info][24208][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:43:23.233044][warning][24208][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 15:43:23.233093][warning][24208][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 15:43:23.719700][info][24208][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 15:43:23.719785][info][24208][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1B3BAD620D0
+[12/09 15:43:23.898887][info][24208][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 15:43:23.914752][info][24208][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 15:43:23.914790][info][24208][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:43:23.914808][info][24208][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 15:43:23.914818][info][24208][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:43:23.968221][info][24208][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 15:43:23.968227][info][24208][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 15:43:24.060654][info][57520][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 15:43:26.062050][info][24208][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 15:43:26.062071][info][24208][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 15:43:26.062080][info][24208][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 15:43:26.158770][info][24208][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 15:43:26.159284][info][24208][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 15:43:26.159286][info][24208][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 15:43:26.174781][info][24208][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 15:43:26.174825][info][24208][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1B3BAD620D0
+[12/09 15:43:26.174913][info][24208][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 15:50:32.940461][info][72476][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 15:50:33.016132][info][72476][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 15:50:33.016138][info][72476][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:50:33.016142][info][72476][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 15:50:34.040739][info][72476][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 15:50:34.040771][info][72476][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:50:34.040937][warning][72476][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 15:50:34.040983][warning][72476][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 15:50:34.524049][info][72476][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 15:50:34.524121][info][72476][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1C2E30561B0
+[12/09 15:50:34.701437][info][72476][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 15:50:34.717236][info][72476][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 15:50:34.717259][info][72476][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:50:34.717266][info][72476][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 15:50:34.717270][info][72476][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:50:34.769980][info][72476][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 15:50:34.769986][info][72476][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 15:50:34.861567][info][26584][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 15:50:36.896815][info][72476][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 15:50:36.896832][info][72476][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 15:50:36.896841][info][72476][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 15:50:36.985294][info][72476][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 15:50:36.985610][info][72476][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 15:50:36.985612][info][72476][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 15:50:37.001286][info][72476][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 15:50:37.001321][info][72476][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1C2E30561B0
+[12/09 15:50:37.001388][info][72476][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 15:54:55.838857][info][36908][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 15:54:55.914717][info][36908][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 15:54:55.914722][info][36908][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:54:55.914725][info][36908][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 15:54:56.950240][info][36908][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 15:54:56.950266][info][36908][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:54:56.950433][warning][36908][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 15:54:56.950474][warning][36908][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 15:54:57.433790][info][36908][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 15:54:57.433862][info][36908][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x21A8433BCE0
+[12/09 15:54:57.616080][info][36908][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 15:54:57.631898][info][36908][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 15:54:57.631913][info][36908][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:54:57.631920][info][36908][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 15:54:57.631924][info][36908][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:54:57.683550][info][36908][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 15:54:57.683556][info][36908][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 15:54:57.809309][info][66448][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 15:54:58.981281][warning][36908][Pipeline.cpp:335] [AY69663001W] Wait for frame timeout, you can try to increase the wait time! current timeout=1000
+[12/09 15:55:02.841751][info][66448][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=10.927876fps
+[12/09 15:55:02.842796][info][74100][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=10.930048fps
+[12/09 15:55:02.877455][info][36908][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 15:55:02.877463][info][36908][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 15:55:02.877472][info][36908][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 15:55:02.973059][info][36908][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 15:55:02.973464][info][36908][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 15:55:02.973467][info][36908][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 15:55:02.989044][info][36908][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 15:55:02.989079][info][36908][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x21A8433BCE0
+[12/09 15:55:02.989145][info][36908][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 15:55:02.999860][warning][28852][Pipeline.cpp:335] [AY69663001W] Wait for frame timeout, you can try to increase the wait time! current timeout=1000 [**1 logs in 4018ms, last: 15:54:59.989256**]
+[12/09 15:56:59.384250][info][64108][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 15:56:59.461324][info][64108][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 15:56:59.461330][info][64108][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:56:59.461334][info][64108][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 15:57:00.483356][info][64108][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 15:57:00.483374][info][64108][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 15:57:00.483491][warning][64108][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 15:57:00.483517][warning][64108][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 15:57:00.965458][info][64108][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 15:57:00.965537][info][64108][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x169042E0890
+[12/09 15:57:01.143678][info][64108][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 15:57:01.159504][info][64108][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 15:57:01.159521][info][64108][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:57:01.159528][info][64108][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 15:57:01.159532][info][64108][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 15:57:01.210799][info][64108][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 15:57:01.210804][info][64108][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 15:57:01.341895][info][9380][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 15:57:03.476952][info][64108][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 15:57:03.476969][info][64108][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 15:57:03.476977][info][64108][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 15:57:03.568571][info][64108][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 15:57:03.568971][info][64108][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 15:57:03.568974][info][64108][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 15:57:03.584630][info][64108][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 15:57:03.584672][info][64108][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x169042E0890
+[12/09 15:57:03.584762][info][64108][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:01:13.179435][info][25452][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:01:13.255915][info][25452][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:01:13.255921][info][25452][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:01:13.255925][info][25452][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:01:14.273183][info][25452][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:01:14.273203][info][25452][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:01:14.273320][warning][25452][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:01:14.273349][warning][25452][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:01:14.806405][info][25452][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:01:14.806480][info][25452][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x25F29D56870
+[12/09 16:01:14.986095][info][25452][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:01:15.001959][info][25452][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:01:15.001991][info][25452][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:01:15.002004][info][25452][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:01:15.002011][info][25452][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:01:15.056320][info][25452][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:01:15.056325][info][25452][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:01:15.216403][info][36680][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:01:16.181783][warning][62068][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:01:18.229333][info][25452][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:01:18.229359][info][25452][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:01:18.229371][info][25452][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:01:18.327019][info][25452][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:01:18.327544][info][25452][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:01:18.327550][info][25452][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:01:18.343020][info][25452][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:01:18.343066][info][25452][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x25F29D56870
+[12/09 16:01:18.343156][info][25452][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:01:19.221460][warning][5132][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**59 logs in 3039ms, last: 16:01:18.214883**]
+[12/09 16:01:44.525481][info][52148][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:01:44.606166][info][52148][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:01:44.606172][info][52148][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:01:44.606177][info][52148][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:01:45.635921][info][52148][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:01:45.635940][info][52148][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:01:45.637704][warning][52148][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:01:45.637742][warning][52148][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:01:46.093391][info][52148][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:01:46.093997][info][52148][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x214402AA070
+[12/09 16:01:46.280301][info][52148][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:01:46.295790][info][52148][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:01:46.295815][info][52148][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:01:46.295823][info][52148][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:01:46.295828][info][52148][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:01:46.350872][info][52148][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:01:46.350878][info][52148][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:01:46.481125][info][59356][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:01:48.382918][info][52148][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:01:48.382956][info][52148][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:01:48.382971][info][52148][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:01:48.479860][info][52148][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:01:48.480257][info][52148][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:01:48.480263][info][52148][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:01:48.495841][info][52148][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:01:48.495862][info][52148][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x214402AA070
+[12/09 16:01:48.496397][info][52148][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:02:08.451544][info][58472][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:02:08.527288][info][58472][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:02:08.527294][info][58472][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:02:08.527298][info][58472][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:02:09.560018][info][58472][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:02:09.560037][info][58472][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:02:09.560152][warning][58472][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:02:09.560183][warning][58472][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:02:10.000359][info][58472][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:02:10.000438][info][58472][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x19ADB8261C0
+[12/09 16:02:10.179680][info][58472][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:02:10.195503][info][58472][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:02:10.195529][info][58472][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:02:10.195541][info][58472][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:02:10.195547][info][58472][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:02:10.247863][info][58472][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:02:10.247869][info][58472][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:02:10.411662][info][55404][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:02:12.289839][warning][58472][Pipeline.cpp:335] [AY69663001W] Wait for frame timeout, you can try to increase the wait time! current timeout=1000
+[12/09 16:02:15.013393][info][58472][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:02:15.013419][info][58472][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:02:15.013431][info][58472][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:02:15.109613][info][58472][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:02:15.110216][info][58472][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:02:15.110241][info][58472][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:02:15.125610][info][58472][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:02:15.125632][info][58472][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x19ADB8261C0
+[12/09 16:02:15.125707][info][58472][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:02:53.002775][info][58756][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:02:53.077568][info][58756][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:02:53.077573][info][58756][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:02:53.077578][info][58756][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:02:54.107065][info][58756][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:02:54.107094][info][58756][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:02:54.107278][warning][58756][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:02:54.107329][warning][58756][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:02:54.608599][info][58756][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:02:54.608677][info][58756][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x24F0B59E660
+[12/09 16:02:54.787971][info][58756][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:02:54.803785][info][58756][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:02:54.803809][info][58756][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:02:54.803820][info][58756][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:02:54.803827][info][58756][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:02:54.859329][info][58756][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:02:54.859335][info][58756][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:02:54.989471][info][56388][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:02:55.922665][warning][42036][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:02:58.955765][warning][42036][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**91 logs in 3033ms**]
+[12/09 16:02:59.895868][info][58756][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:02:59.895886][info][58756][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:02:59.895897][info][58756][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:02:59.986969][info][58756][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:02:59.987360][info][58756][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:02:59.987363][info][58756][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:03:00.003167][info][58756][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:03:00.003215][info][58756][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x24F0B59E660
+[12/09 16:03:00.003303][info][58756][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:03:00.021419][warning][30344][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**27 logs in 1065ms, last: 16:02:59.888850**]
+[12/09 16:04:00.850489][info][73452][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:04:00.927675][info][73452][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:04:00.927681][info][73452][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:04:00.927685][info][73452][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:04:01.958890][info][73452][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:04:01.958909][info][73452][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:04:01.959025][warning][73452][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:04:01.959050][warning][73452][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:04:02.452507][info][73452][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:04:02.452582][info][73452][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x153DEF4CB50
+[12/09 16:04:02.633884][info][73452][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:04:02.649739][info][73452][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:04:02.649770][info][73452][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:04:02.649782][info][73452][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:04:02.649789][info][73452][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:04:02.702041][info][73452][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:04:02.702048][info][73452][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:04:02.832566][info][42024][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:04:04.767449][info][73452][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:04:04.767476][info][73452][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:04:04.767491][info][73452][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:04:04.862759][info][73452][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:04:04.863180][info][73452][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:04:04.863183][info][73452][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:04:04.878743][info][73452][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:04:04.878763][info][73452][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x153DEF4CB50
+[12/09 16:04:04.878838][info][73452][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:04:59.602493][info][75920][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:04:59.678377][info][75920][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:04:59.678383][info][75920][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:04:59.678387][info][75920][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:05:00.712895][info][75920][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:05:00.712913][info][75920][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:05:00.713047][warning][75920][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:05:00.713072][warning][75920][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:05:01.200207][info][75920][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:05:01.200280][info][75920][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x2A54B389720
+[12/09 16:05:01.378623][info][75920][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:05:01.394428][info][75920][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:05:01.394456][info][75920][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:05:01.394464][info][75920][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:05:01.394469][info][75920][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:05:01.452119][info][75920][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:05:01.452125][info][75920][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:05:01.582057][info][66392][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:05:02.714925][warning][45176][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:05:05.748254][warning][45176][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**78 logs in 3033ms**]
+[12/09 16:05:06.615002][info][66392][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=27.816412fps
+[12/09 16:05:06.615113][info][45176][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=27.816412fps
+[12/09 16:05:11.648157][info][66392][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=30.001987fps
+[12/09 16:05:11.648254][info][45176][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=30.001987fps
+[12/09 16:05:11.814841][warning][45176][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**86 logs in 6066ms**]
+[12/09 16:05:16.648701][info][45176][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=24.795042fps
+[12/09 16:05:16.715311][info][66392][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=24.669430fps
+[12/09 16:05:21.681752][info][45176][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=24.240015fps
+[12/09 16:05:21.748578][info][66392][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=24.438705fps
+[12/09 16:05:24.854362][warning][2348][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**86 logs in 13039ms, last: 16:05:21.615080**]
+[12/09 16:05:25.990017][info][75920][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:05:25.990038][info][75920][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:05:25.990051][info][75920][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:05:26.082075][info][75920][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:05:26.082463][info][75920][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:05:26.082465][info][75920][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:05:26.098069][info][75920][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:05:26.098096][info][75920][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x2A54B389720
+[12/09 16:05:26.098181][info][75920][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:08:10.654762][info][32224][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:08:10.731876][info][32224][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:08:10.731881][info][32224][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:08:10.731886][info][32224][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:08:11.763123][info][32224][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:08:11.763149][info][32224][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:08:11.763286][warning][32224][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:08:11.763315][warning][32224][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:08:12.253346][info][32224][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:08:12.253425][info][32224][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x14F79ABF250
+[12/09 16:08:12.431050][info][32224][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:08:12.446813][info][32224][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:08:12.446837][info][32224][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:08:12.446845][info][32224][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:08:12.446850][info][32224][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:08:12.500148][info][32224][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:08:12.500154][info][32224][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:08:12.592954][info][71124][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:08:13.794990][warning][32224][Pipeline.cpp:335] [AY69663001W] Wait for frame timeout, you can try to increase the wait time! current timeout=1000
+[12/09 16:08:17.658990][info][71124][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=6.316621fps
+[12/09 16:08:17.659082][info][82084][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=6.316621fps
+[12/09 16:08:19.792475][warning][82084][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:08:21.021177][info][32224][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:08:21.021195][info][32224][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:08:21.021211][info][32224][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:08:21.106061][info][32224][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:08:21.106463][info][32224][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:08:21.106465][info][32224][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:08:21.122074][info][32224][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:08:21.122119][info][32224][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x14F79ABF250
+[12/09 16:08:21.122222][info][32224][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:08:21.138590][warning][31828][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**31 logs in 1346ms, last: 16:08:20.958823**]
+[12/09 16:08:29.766313][info][52300][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:08:29.842316][info][52300][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:08:29.842322][info][52300][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:08:29.842326][info][52300][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:08:30.850257][info][52300][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:08:30.850280][info][52300][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:08:30.850396][warning][52300][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:08:30.850425][warning][52300][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:08:31.290457][info][52300][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:08:31.290538][info][52300][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x19131436A20
+[12/09 16:08:31.468546][info][52300][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:08:31.484338][info][52300][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:08:31.484359][info][52300][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:08:31.484367][info][52300][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:08:31.484371][info][52300][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:08:31.537884][info][52300][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:08:31.537890][info][52300][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:08:31.626166][warning][60960][VideoSensor.cpp:221] [AY69663001W] This frame will be dropped because JPEG frame boundary verification failed! @Color
+[12/09 16:08:31.696548][info][60960][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:08:32.563672][warning][17684][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:08:33.998885][info][52300][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:08:33.998906][info][52300][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:08:33.998916][info][52300][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:08:34.084449][info][52300][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:08:34.085035][info][52300][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:08:34.085039][info][52300][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:08:34.100437][info][52300][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:08:34.100480][info][52300][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x19131436A20
+[12/09 16:08:34.100565][info][52300][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:08:34.111491][warning][52836][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**42 logs in 1547ms, last: 16:08:33.963623**]
+[12/09 16:32:50.633763][info][36376][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:32:50.714976][info][36376][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:32:50.714984][info][36376][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:32:50.714991][info][36376][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:32:51.746697][info][36376][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:32:51.746731][info][36376][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:32:51.748598][warning][36376][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:32:51.748643][warning][36376][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:32:52.287367][info][36376][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:32:52.287822][info][36376][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1B61EDCB210
+[12/09 16:32:52.471460][info][36376][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:32:52.487090][info][36376][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:32:52.487105][info][36376][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:32:52.487112][info][36376][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:32:52.487116][info][36376][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:32:52.542170][info][36376][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:32:52.542178][info][36376][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:32:52.668522][info][50152][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:32:53.667462][warning][12512][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:32:56.700524][warning][12512][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**83 logs in 3033ms**]
+[12/09 16:32:57.700529][info][50152][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=29.411764fps
+[12/09 16:32:57.700728][info][12512][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=29.411764fps
+[12/09 16:33:02.700659][info][50152][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=24.795042fps
+[12/09 16:33:02.734005][warning][12512][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**75 logs in 6033ms**]
+[12/09 16:33:02.734418][info][12512][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=24.836082fps
+[12/09 16:33:07.734020][info][50152][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=19.670177fps
+[12/09 16:33:07.767276][info][12512][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=19.670177fps
+[12/09 16:33:12.767513][info][50152][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=29.008543fps
+[12/09 16:33:12.800863][info][12512][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=29.002781fps
+[12/09 16:33:14.812441][warning][31328][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**114 logs in 12078ms, last: 16:33:13.634059**]
+[12/09 16:33:17.800849][info][50152][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=20.460867fps
+[12/09 16:33:17.834190][info][12512][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=20.464931fps
+[12/09 16:33:20.797713][info][36376][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:33:20.797737][info][36376][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:33:20.797753][info][36376][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:33:20.902928][info][36376][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:33:20.903385][info][36376][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:33:20.903388][info][36376][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:33:20.918903][info][36376][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:33:20.918936][info][36376][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1B61EDCB210
+[12/09 16:33:20.919707][info][36376][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:33:21.205136][warning][50748][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**81 logs in 6392ms, last: 16:33:20.767852**]
+[12/09 16:34:22.650333][info][70792][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:34:22.726003][info][70792][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:34:22.726009][info][70792][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:34:22.726016][info][70792][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:34:23.753807][info][70792][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:34:23.753826][info][70792][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:34:23.753970][warning][70792][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:34:23.753998][warning][70792][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:34:24.238608][info][70792][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:34:24.367356][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2012
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368615][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2012
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368647][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 2012
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368676][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 189
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368746][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 189
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368767][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 189
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368788][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2030
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368805][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2030
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368821][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 2030
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368840][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2010
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368856][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2010
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:24.368872][warning][70792][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 2010
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:37.068611][info][23656][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:34:37.143405][info][23656][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:34:37.143410][info][23656][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:34:37.143413][info][23656][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:34:38.178244][info][23656][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:34:38.178269][info][23656][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:34:45.590651][info][41312][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:34:45.666810][info][41312][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:34:45.666815][info][41312][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:34:45.666820][info][41312][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:34:46.696807][info][41312][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:34:46.696829][info][41312][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:34:46.696948][warning][41312][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:34:46.696979][warning][41312][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:34:47.139203][info][41312][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:34:47.268446][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2007
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268586][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2007
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268618][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 2007
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268705][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2031
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268727][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2031
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268744][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 2031
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268765][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2012
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268782][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2012
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268798][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 2012
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268819][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2030
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268835][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2030
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268852][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 2030
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268872][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 189
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268888][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 189
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268905][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 189
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268924][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 247
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268940][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 247
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268956][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 247
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268975][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 248
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.268992][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 248
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.269009][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 248
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.269028][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 249
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.269058][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 249
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.269076][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 249
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.269096][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2010
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.269117][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2010
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.269134][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 2010
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.316439][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 5525
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.316528][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 5525
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:47.316552][warning][41312][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(275)
+ - msg: Property not readable: 5525
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:34:56.573624][info][23304][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:34:56.649054][info][23304][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:34:56.649060][info][23304][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:34:56.649064][info][23304][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:34:57.683324][info][23304][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:34:57.683348][info][23304][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:34:57.683469][warning][23304][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:34:57.683502][warning][23304][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:34:58.126644][info][23304][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:36:10.055734][info][18132][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:36:10.132437][info][18132][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:36:10.132445][info][18132][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:36:10.132451][info][18132][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:36:11.151074][info][18132][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:36:11.151094][info][18132][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:36:11.151210][warning][18132][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:36:11.151240][warning][18132][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:36:11.644924][info][18132][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:36:11.644998][info][18132][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1A2599819C0
+[12/09 16:36:11.823017][info][18132][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:36:11.838824][info][18132][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:36:11.838844][info][18132][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:36:11.838852][info][18132][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:36:11.838856][info][18132][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:36:11.891245][info][18132][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:36:11.891249][info][18132][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:36:11.982981][info][33072][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:36:12.719391][info][18132][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:36:12.719410][info][18132][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:36:12.719418][info][18132][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:36:12.805868][info][18132][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:36:12.806160][info][18132][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:36:12.806166][info][18132][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:36:12.821843][info][18132][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:36:12.821861][info][18132][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1A2599819C0
+[12/09 16:36:12.825725][info][18132][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:36:33.571865][info][76768][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:36:33.647950][info][76768][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:36:33.647958][info][76768][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:36:33.647965][info][76768][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:36:34.682389][info][76768][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:36:34.682414][info][76768][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:36:34.682591][warning][76768][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:36:34.682641][warning][76768][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:36:35.123374][info][76768][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:36:35.123449][info][76768][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1B49FD810C0
+[12/09 16:36:35.300691][info][76768][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:36:35.316496][info][76768][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:36:35.316515][info][76768][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:36:35.316523][info][76768][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:36:35.316527][info][76768][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:36:35.368858][info][76768][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:36:35.368863][info][76768][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:36:35.496732][info][62192][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:36:36.003721][info][76768][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:36:36.003736][info][76768][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:36:36.003748][info][76768][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:36:36.085538][info][76768][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:36:36.085795][info][76768][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:36:36.085800][info][76768][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:36:36.101518][info][76768][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:36:36.101537][info][76768][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1B49FD810C0
+[12/09 16:36:36.105539][info][76768][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:36:42.927049][info][10784][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:36:43.002110][info][10784][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:36:43.002116][info][10784][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:36:43.002120][info][10784][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:36:44.034843][info][10784][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:36:44.034860][info][10784][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:36:44.034973][warning][10784][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:36:44.035000][warning][10784][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:36:44.475623][info][10784][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:36:58.641925][info][25120][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:36:58.717637][info][25120][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:36:58.717642][info][25120][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:36:58.717646][info][25120][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:36:59.723366][info][25120][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:36:59.723388][info][25120][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:36:59.723527][warning][25120][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:36:59.723556][warning][25120][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:36:59.385238][info][12952][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:36:59.461309][info][12952][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:36:59.461315][info][12952][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:36:59.461320][info][12952][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:37:00.166985][info][25120][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:37:00.167070][warning][25120][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2038
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:37:00.167182][warning][25120][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: PropertyServer.cpp(245)
+ - msg: Property not readable: 2038
+ - type: UNSUPPORTED_OPERATION
+ - status: 107
+[12/09 16:37:00.484043][info][12952][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:37:00.484067][info][12952][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:37:00.484179][warning][12952][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:37:00.484257][warning][12952][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:37:00.923038][info][12952][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:37:00.923116][info][12952][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x199539E2340
+[12/09 16:37:01.100407][info][12952][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:37:01.116225][info][12952][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:37:01.116241][info][12952][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:37:01.116248][info][12952][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:37:01.116252][info][12952][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:37:01.169566][info][12952][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:37:01.169571][info][12952][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:37:01.328903][info][31324][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:37:02.328517][warning][61652][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:37:05.364793][warning][68212][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**43 logs in 3036ms, last: 16:37:05.328640**]
+[12/09 16:37:06.361881][info][31324][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=23.047884fps
+[12/09 16:37:06.361971][info][61652][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=23.047884fps
+[12/09 16:37:11.395102][info][31324][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=26.624279fps
+[12/09 16:37:11.395184][info][61652][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=26.624279fps
+[12/09 16:37:11.400729][warning][55760][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**57 logs in 6035ms, last: 16:37:11.361892**]
+[12/09 16:37:16.395677][info][61652][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=25.394922fps
+[12/09 16:37:16.428665][info][31324][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=25.427095fps
+[12/09 16:37:21.429465][info][61652][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=28.611166fps
+[12/09 16:37:21.462241][info][31324][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=28.611166fps
+[12/09 16:37:23.437389][warning][72300][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**108 logs in 12036ms, last: 16:37:19.829879**]
+[12/09 16:37:24.351651][info][12952][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:37:24.351672][info][12952][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:37:24.351686][info][12952][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:37:24.428927][info][12952][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:37:24.429392][info][12952][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:37:24.429395][info][12952][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:37:24.444915][info][12952][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:37:24.444952][info][12952][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x199539E2340
+[12/09 16:37:24.454790][info][12952][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:37:54.241972][info][80740][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:37:54.317932][info][80740][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:37:54.317938][info][80740][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:37:54.317942][info][80740][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:37:55.342895][info][80740][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:37:55.342913][info][80740][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:37:55.343028][warning][80740][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:37:55.343064][warning][80740][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:37:55.827566][info][80740][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:37:55.827639][info][80740][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x201B7DE08C0
+[12/09 16:37:56.003077][info][80740][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:37:56.018815][info][80740][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:37:56.018830][info][80740][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:37:56.018838][info][80740][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:37:56.018842][info][80740][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:37:56.074248][info][80740][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:37:56.074253][info][80740][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:37:56.166725][info][59984][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:37:57.233072][warning][11624][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:38:00.266372][warning][11624][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**67 logs in 3033ms**]
+[12/09 16:38:01.199794][info][59984][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=29.207232fps
+[12/09 16:38:01.199886][info][11624][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=29.207232fps
+[12/09 16:38:06.233132][info][59984][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=27.617723fps
+[12/09 16:38:06.233204][info][11624][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=27.617723fps
+[12/09 16:38:06.299855][warning][11624][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**95 logs in 6033ms**]
+[12/09 16:38:10.173486][info][80740][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:38:10.173504][info][80740][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:38:10.173513][info][80740][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:38:10.266246][info][80740][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:38:10.266909][info][80740][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:38:10.266916][info][80740][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:38:10.282232][info][80740][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:38:10.282268][info][80740][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x201B7DE08C0
+[12/09 16:38:10.292779][info][80740][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:38:10.566149][warning][13976][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**69 logs in 4266ms, last: 16:38:10.166488**]
+[12/09 16:39:18.797858][info][59948][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:39:18.873690][info][59948][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:39:18.873695][info][59948][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:39:18.873699][info][59948][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:39:19.896179][info][59948][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:39:19.896197][info][59948][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:39:19.896308][warning][59948][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:39:19.896335][warning][59948][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:39:20.384110][info][59948][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:39:48.499764][info][38904][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:39:48.575506][info][38904][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:39:48.575511][info][38904][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:39:48.575515][info][38904][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:39:49.598458][info][38904][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:39:49.598475][info][38904][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:39:49.598591][warning][38904][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:39:49.598621][warning][38904][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:39:50.038160][info][38904][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:39:50.038233][info][38904][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x22292078CC0
+[12/09 16:39:50.216290][info][38904][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:39:50.232116][info][38904][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:39:50.232132][info][38904][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:39:50.232139][info][38904][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:39:50.232143][info][38904][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:39:50.284754][info][38904][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:39:50.284760][info][38904][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:39:50.384765][info][31168][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:39:50.954754][info][38904][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:39:50.954769][info][38904][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:39:50.954780][info][38904][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:39:51.044177][info][38904][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:39:51.044589][info][38904][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:39:51.044593][info][38904][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:39:51.060185][info][38904][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:39:51.060209][info][38904][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x22292078CC0
+[12/09 16:39:51.060293][info][38904][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:44:36.258299][info][2464][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:44:36.337023][info][2464][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:44:36.337030][info][2464][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:44:36.337035][info][2464][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:44:37.372220][info][2464][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:44:37.372239][info][2464][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:44:37.372354][warning][2464][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:44:37.372384][warning][2464][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:44:37.859364][info][2464][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:44:37.923498][info][2464][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1AF9C16D750
+[12/09 16:44:38.076807][info][2464][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:44:38.092455][info][2464][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:44:38.092474][info][2464][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:44:38.092481][info][2464][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:44:38.092485][info][2464][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:44:38.127253][info][2464][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:44:38.127260][info][2464][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:44:38.265989][info][51688][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:44:38.927604][info][2464][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:44:38.927618][info][2464][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:44:38.927631][info][2464][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:44:39.015484][info][2464][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:44:39.015697][info][2464][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:44:39.015700][info][2464][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:44:39.031523][info][2464][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:44:39.035629][info][2464][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1AF9C16D750
+[12/09 16:44:39.035715][info][2464][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:44:56.086029][info][4992][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:44:56.162419][info][4992][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:44:56.162424][info][4992][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:44:56.162428][info][4992][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:44:57.195881][info][4992][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:44:57.195909][info][4992][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:44:57.196076][warning][4992][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:44:57.196192][warning][4992][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:44:57.639902][info][4992][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:44:57.639992][info][4992][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x29E7465C2F0
+[12/09 16:44:57.857175][info][4992][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:44:57.873073][info][4992][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:44:57.873102][info][4992][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:44:57.873114][info][4992][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:44:57.873121][info][4992][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:44:57.906468][info][4992][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:44:57.906472][info][4992][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:44:58.073165][info][76968][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:44:59.411836][info][4992][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:44:59.411854][info][4992][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:44:59.411871][info][4992][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:44:59.526125][info][4992][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:44:59.526311][info][4992][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:44:59.526316][info][4992][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:44:59.542079][info][4992][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:44:59.546969][info][4992][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x29E7465C2F0
+[12/09 16:44:59.547067][info][4992][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:45:42.846207][info][4372][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:45:42.922792][info][4372][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:45:42.922799][info][4372][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:45:42.922805][info][4372][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:45:43.948910][info][4372][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:45:43.948928][info][4372][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:45:43.949038][warning][4372][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:45:43.949063][warning][4372][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:45:44.436223][info][4372][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:46:10.442552][info][23204][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:46:10.518775][info][23204][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:46:10.518780][info][23204][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:46:10.518784][info][23204][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:46:11.533562][info][23204][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:46:11.533580][info][23204][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:46:11.533703][warning][23204][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:46:11.533769][warning][23204][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:46:11.978068][info][23204][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:46:11.978144][info][23204][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1D1DF4682A0
+[12/09 16:46:12.157440][info][23204][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:46:12.173292][info][23204][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:46:12.173327][info][23204][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:46:12.173339][info][23204][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:46:12.173347][info][23204][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:46:12.227782][info][23204][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:46:12.227789][info][23204][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:46:12.362611][info][67640][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:46:13.546749][warning][23204][Pipeline.cpp:335] [AY69663001W] Wait for frame timeout, you can try to increase the wait time! current timeout=1000
+[12/09 16:46:14.433053][info][23204][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:46:14.433069][info][23204][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:46:14.433079][info][23204][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:46:14.515294][info][23204][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:46:14.515526][info][23204][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:46:14.515529][info][23204][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:46:14.531260][info][23204][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:46:14.531291][info][23204][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1D1DF4682A0
+[12/09 16:46:14.531369][info][23204][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:47:04.375725][info][56416][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:47:04.451676][info][56416][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:47:04.451682][info][56416][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:47:04.451686][info][56416][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:47:05.471649][info][56416][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:47:05.471675][info][56416][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:47:05.471853][warning][56416][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:47:05.471893][warning][56416][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:47:05.955536][info][56416][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:47:05.955616][info][56416][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x207899415D0
+[12/09 16:47:06.136017][info][56416][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:47:06.151798][info][56416][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:47:06.151824][info][56416][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:47:06.151833][info][56416][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:47:06.151838][info][56416][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:47:06.207571][info][56416][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:47:06.207579][info][56416][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:47:06.375905][info][32536][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:47:07.241959][warning][27132][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:47:10.280713][warning][21408][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**63 logs in 3038ms, last: 16:47:10.241809**]
+[12/09 16:47:11.408609][info][32536][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=28.616852fps
+[12/09 16:47:11.408694][info][27132][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=28.611166fps
+[12/09 16:47:16.348560][warning][68420][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**63 logs in 6067ms, last: 16:47:16.175281**]
+[12/09 16:47:16.408957][info][32536][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=24.595081fps
+[12/09 16:47:16.442124][info][27132][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=24.637394fps
+[12/09 16:47:21.442149][info][32536][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=27.617723fps
+[12/09 16:47:21.475579][info][27132][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=27.617723fps
+[12/09 16:47:26.475519][info][32536][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=27.021658fps
+[12/09 16:47:26.475620][info][27132][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=26.994602fps
+[12/09 16:47:28.546296][warning][13092][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**95 logs in 12197ms, last: 16:47:26.609078**]
+[12/09 16:47:29.494046][info][56416][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:47:29.494074][info][56416][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:47:29.494085][info][56416][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:47:29.577446][info][56416][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:47:29.577883][info][56416][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:47:29.577888][info][56416][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:47:29.593420][info][56416][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:47:29.593452][info][56416][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x207899415D0
+[12/09 16:47:29.593533][info][56416][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:48:31.215953][info][38960][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:48:31.292663][info][38960][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:48:31.292668][info][38960][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:48:31.292673][info][38960][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:48:32.320219][info][38960][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:48:32.320238][info][38960][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:48:32.320349][warning][38960][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:48:32.320377][warning][38960][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:48:32.809172][info][38960][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:48:32.809248][info][38960][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x12F28452DE0
+[12/09 16:48:33.032313][info][38960][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:48:33.048299][info][38960][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:48:33.048333][info][38960][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:48:33.048345][info][38960][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:48:33.048352][info][38960][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:48:33.082741][info][38960][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:48:33.082748][info][38960][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:48:33.182568][info][31304][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:48:33.953173][info][38960][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:48:33.953190][info][38960][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:48:33.953200][info][38960][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:48:34.033331][info][38960][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:48:34.033614][info][38960][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:48:34.033617][info][38960][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:48:34.049288][info][38960][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:48:34.053161][info][38960][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x12F28452DE0
+[12/09 16:48:34.053232][info][38960][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:49:01.944033][info][30592][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:49:02.020543][info][30592][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:49:02.020550][info][30592][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:49:02.020554][info][30592][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:49:03.045844][info][30592][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:49:03.045871][info][30592][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:49:03.046052][warning][30592][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:49:03.046095][warning][30592][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:49:03.489094][info][30592][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:49:48.437847][info][80952][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:49:48.515907][info][80952][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:49:48.515912][info][80952][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:49:48.515916][info][80952][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:49:49.547075][info][80952][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:49:49.547099][info][80952][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:49:49.547249][warning][80952][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:49:49.547316][warning][80952][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:49:50.035314][info][80952][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:49:50.035386][info][80952][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x18CF5996620
+[12/09 16:49:50.214707][info][80952][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:49:50.230609][info][80952][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:49:50.230675][info][80952][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:49:50.230703][info][80952][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:49:50.230710][info][80952][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:49:50.287257][info][80952][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:49:50.287263][info][80952][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:49:50.486978][info][58324][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:49:51.023728][info][80952][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:49:51.023743][info][80952][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:49:51.023753][info][80952][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:49:51.113544][info][80952][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:49:51.113749][info][80952][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:49:51.113751][info][80952][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:49:51.129568][info][80952][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:49:51.129598][info][80952][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x18CF5996620
+[12/09 16:49:51.129739][info][80952][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:50:30.066781][info][3932][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 16:50:30.143628][info][3932][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 16:50:30.143634][info][3932][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:50:30.143638][info][3932][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 16:50:31.154899][info][3932][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 16:50:31.154917][info][3932][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 16:50:31.155036][warning][3932][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 16:50:31.155063][warning][3932][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 16:50:31.642598][info][3932][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 16:50:31.642672][info][3932][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1722AC6CC70
+[12/09 16:50:31.820917][info][3932][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 16:50:31.836696][info][3932][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 16:50:31.836714][info][3932][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:50:31.836722][info][3932][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 16:50:31.836725][info][3932][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 16:50:31.891367][info][3932][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 16:50:31.891373][info][3932][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 16:50:31.989253][warning][78692][VideoSensor.cpp:221] [AY69663001W] This frame will be dropped because JPEG frame boundary verification failed! @Color
+[12/09 16:50:32.054466][info][78692][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 16:50:32.954577][warning][73716][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 16:50:35.994249][warning][13256][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**64 logs in 3039ms, last: 16:50:35.954617**]
+[12/09 16:50:37.021166][info][78692][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=29.809221fps
+[12/09 16:50:37.087950][info][73716][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=30.001987fps
+[12/09 16:50:42.021460][warning][73716][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**78 logs in 6027ms**]
+[12/09 16:50:42.054547][info][78692][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=27.617723fps
+[12/09 16:50:42.121449][info][73716][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=27.617723fps
+[12/09 16:50:45.922422][warning][3932][Pipeline.cpp:335] [AY69663001W] Wait for frame timeout, you can try to increase the wait time! current timeout=1000
+[12/09 16:50:47.454915][info][78692][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=10.923903fps
+[12/09 16:50:47.455007][info][73716][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=10.686164fps
+[12/09 16:50:49.940703][warning][8476][Pipeline.cpp:335] [AY69663001W] Wait for frame timeout, you can try to increase the wait time! current timeout=1000 [**1 logs in 4018ms, last: 16:50:46.930469**]
+[12/09 16:50:52.488082][info][78692][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=26.822968fps
+[12/09 16:50:52.488167][info][73716][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=26.822968fps
+[12/09 16:50:54.100753][warning][60960][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**70 logs in 12079ms, last: 16:50:53.754814**]
+[12/09 16:50:56.180236][warning][3932][Pipeline.cpp:335] [AY69663001W] Wait for frame timeout, you can try to increase the wait time! current timeout=1000
+[12/09 16:50:57.654864][info][78692][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=15.095800fps
+[12/09 16:50:57.654944][info][73716][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=15.095800fps
+[12/09 16:51:00.721855][info][3932][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 16:51:00.721879][info][3932][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 16:51:00.721891][info][3932][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 16:51:00.822545][info][3932][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 16:51:00.822975][info][3932][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 16:51:00.822978][info][3932][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 16:51:00.838549][info][3932][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 16:51:00.838581][info][3932][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1722AC6CC70
+[12/09 16:51:00.838685][info][3932][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 16:51:00.856993][warning][40764][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**10 logs in 6756ms, last: 16:50:58.688577**]
+[12/09 17:28:19.546006][info][75152][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/09 17:28:19.627471][info][75152][DeviceManager.cpp:25] Current found device(s): (1)
+[12/09 17:28:19.627479][info][75152][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 17:28:19.627487][info][75152][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/09 17:28:20.659198][info][75152][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/09 17:28:20.659225][info][75152][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/09 17:28:20.660461][warning][75152][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/09 17:28:20.660492][warning][75152][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/09 17:28:21.183948][info][75152][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/09 17:28:21.184415][info][75152][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1EAD331B960
+[12/09 17:28:21.368033][info][75152][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/09 17:28:21.383696][info][75152][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/09 17:28:21.383710][info][75152][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 17:28:21.383717][info][75152][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/09 17:28:21.383720][info][75152][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/09 17:28:21.437242][info][75152][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/09 17:28:21.437249][info][75152][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/09 17:28:21.562955][info][11252][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/09 17:28:22.595579][warning][82496][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/09 17:28:25.628789][warning][82496][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**79 logs in 3033ms**]
+[12/09 17:28:26.595451][info][11252][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=28.616852fps
+[12/09 17:28:26.595569][info][82496][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=28.616852fps
+[12/09 17:28:31.628866][info][11252][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=28.605484fps
+[12/09 17:28:31.628958][info][82496][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=28.605484fps
+[12/09 17:28:31.662172][warning][82496][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**75 logs in 6033ms**]
+[12/09 17:28:36.662400][info][11252][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=25.432148fps
+[12/09 17:28:36.662495][info][82496][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=25.432148fps
+[12/09 17:28:41.695482][info][11252][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=25.829525fps
+[12/09 17:28:41.695566][info][82496][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=25.829525fps
+[12/09 17:28:43.731847][warning][39044][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**132 logs in 12069ms, last: 17:28:43.362286**]
+[12/09 17:28:46.742794][warning][75152][Pipeline.cpp:335] [AY69663001W] Wait for frame timeout, you can try to increase the wait time! current timeout=1000
+[12/09 17:28:47.495889][info][11252][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=17.066023fps
+[12/09 17:28:47.495982][info][82496][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=17.066023fps
+[12/09 17:28:52.529480][info][11252][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=20.266243fps
+[12/09 17:28:52.529612][info][82496][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=20.262217fps
+[12/09 17:28:57.562663][info][11252][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=26.420341fps
+[12/09 17:28:57.562767][info][82496][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=26.425591fps
+[12/09 17:28:57.828119][info][75152][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/09 17:28:57.828129][info][75152][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/09 17:28:57.828143][info][75152][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/09 17:28:57.932748][info][75152][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/09 17:28:57.933267][info][75152][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/09 17:28:57.933271][info][75152][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/09 17:28:57.948730][info][75152][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/09 17:28:57.948763][info][75152][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1EAD331B960
+[12/09 17:28:57.949565][info][75152][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/09 17:28:58.276804][warning][12016][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**94 logs in 14544ms, last: 17:28:57.796161**]
+[12/10 15:20:16.698169][info][38536][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/10 15:20:16.710548][info][38536][DeviceManager.cpp:25] Current found device(s): (0)
+[12/10 15:20:16.710560][info][38536][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/10 15:20:17.737304][info][38536][DeviceManager.cpp:25] Current device(s) list: (0)
+[12/10 15:20:25.587914][info][31156][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/10 15:20:25.724288][warning][31156][UsbEnumeratorLibusb.cpp:171] Failed to get string descriptor 10: error=No such device (it may have been disconnected)
+[12/10 15:20:25.724374][error][31156][UsbEnumeratorLibusb.cpp:429] Failed to query USB device serial number
+[12/10 15:20:25.724722][warning][31156][UsbEnumeratorLibusb.cpp:171] Failed to get string descriptor 3: error=No such device (it may have been disconnected)
+[12/10 15:20:25.724739][warning][31156][UsbEnumeratorLibusb.cpp:445] Failed to query USB device interface name. SN: AY69663001W
+[12/10 15:20:25.724829][warning][31156][UsbEnumeratorLibusb.cpp:171] Failed to get string descriptor 5: error=No such device (it may have been disconnected)
+[12/10 15:20:25.724835][warning][31156][UsbEnumeratorLibusb.cpp:445] Failed to query USB device interface name. SN: AY69663001W
+[12/10 15:20:25.724903][warning][31156][UsbEnumeratorLibusb.cpp:171] Failed to get string descriptor 4: error=No such device (it may have been disconnected)
+[12/10 15:20:25.724908][warning][31156][UsbEnumeratorLibusb.cpp:445] Failed to query USB device interface name. SN: AY69663001W
+[12/10 15:20:25.724960][warning][31156][UsbEnumeratorLibusb.cpp:171] Failed to get string descriptor 9: error=No such device (it may have been disconnected)
+[12/10 15:20:25.724977][warning][31156][UsbEnumeratorLibusb.cpp:445] Failed to query USB device interface name. SN: AY69663001W
+[12/10 15:20:25.725070][warning][31156][UsbEnumeratorLibusb.cpp:171] Failed to get string descriptor 8: error=No such device (it may have been disconnected)
+[12/10 15:20:25.725074][warning][31156][UsbEnumeratorLibusb.cpp:445] Failed to query USB device interface name. SN: AY69663001W
+[12/10 15:20:25.725969][info][31156][DeviceManager.cpp:25] Current found device(s): (1)
+[12/10 15:20:25.725974][info][31156][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/10 15:20:25.725978][info][31156][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/10 15:20:25.770528][info][25744][DeviceManager.cpp:354] Device changed! removed: 1, added: 0
+[12/10 15:20:25.770535][info][25744][DeviceManager.cpp:25] Removed device(s) list: (1)
+[12/10 15:20:25.770538][info][25744][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/10 15:20:25.770539][info][25744][DeviceManager.cpp:25] Current device(s) list: (0)
+[12/10 15:20:26.762362][info][31156][DeviceManager.cpp:25] Current device(s) list: (0)
+[12/10 15:20:32.615966][info][75592][HostTimestampProvider.cpp:36] Update clock type to: realtime(0)
+[12/10 15:20:32.691735][info][75592][DeviceManager.cpp:25] Current found device(s): (1)
+[12/10 15:20:32.691740][info][75592][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/10 15:20:32.691744][info][75592][DeviceManager.cpp:488] Enable net device enumeration: true
+[12/10 15:20:33.722545][info][75592][DeviceManager.cpp:25] Current device(s) list: (1)
+[12/10 15:20:33.722563][info][75592][DeviceManager.cpp:34] 	- Name: Gemini2, PID: 0x0670, SN/ID: AY69663001W, Connection: USB2.0
+[12/10 15:20:33.722716][warning][75592][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=108
+[12/10 15:20:33.722741][warning][75592][PropertyServer.cpp:120] [AY69663001W] Not added to property map, property not found in OBPropertyBaseInfoMap, id=5003
+[12/10 15:20:36.781532][info][75592][DeviceManager.cpp:200] Device created successfully! Name: Gemini 2, PID: 0x0670, SN/ID: AY69663001W FW: 1.4.92
+[12/10 15:20:36.781620][info][75592][Pipeline.cpp:54] [AY69663001W] Pipeline created with device: {name: Gemini 2, sn: AY69663001W}, @0x1E72B73CE30
+[12/10 15:20:36.962201][info][75592][Pipeline.cpp:228] [AY69663001W] Check and set config done!
+[12/10 15:20:36.977973][info][75592][Pipeline.cpp:266] [AY69663001W] Try to start streams!
+[12/10 15:20:36.977992][info][75592][VideoSensor.cpp:62] [AY69663001W] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/10 15:20:36.978001][info][75592][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPED to STARTING@Color
+[12/10 15:20:36.978004][info][75592][VideoSensor.cpp:131] [AY69663001W] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 720, fps: 30}
+[12/10 15:20:37.035937][info][75592][Pipeline.cpp:293] [AY69663001W] Start streams done!
+[12/10 15:20:37.035945][info][75592][Pipeline.cpp:250] [AY69663001W] Pipeline start done!
+[12/10 15:20:37.185314][info][78592][SensorBase.cpp:224] [AY69663001W] Stream state changed from STARTING to STREAMING@Color
+[12/10 15:20:38.051194][warning][25844][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset!
+[12/10 15:20:41.090245][warning][2904][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**61 logs in 3039ms, last: 15:20:40.850778**]
+[12/10 15:20:42.217167][info][78592][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=30.206676fps
+[12/10 15:20:42.217256][info][25844][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=30.212681fps
+[12/10 15:20:47.117353][warning][25844][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**85 logs in 6027ms**]
+[12/10 15:20:47.250648][info][78592][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=27.413588fps
+[12/10 15:20:47.250739][info][25844][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=27.413588fps
+[12/10 15:20:52.283924][info][78592][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=28.213789fps
+[12/10 15:20:52.284030][info][25844][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=28.213789fps
+[12/10 15:20:57.317392][info][78592][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=29.008543fps
+[12/10 15:20:57.317493][info][25844][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=29.008543fps
+[12/10 15:20:59.152897][warning][19524][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**173 logs in 12035ms, last: 15:20:58.950949**]
+[12/10 15:21:02.317772][info][78592][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=24.995001fps
+[12/10 15:21:02.317904][info][25844][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=24.995001fps
+[12/10 15:21:07.351288][info][78592][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=28.412477fps
+[12/10 15:21:07.351375][info][25844][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=28.412477fps
+[12/10 15:21:12.384409][info][78592][VideoSensor.cpp:181] [AY69663001W] Color backend frame callback, frameRate=29.405920fps
+[12/10 15:21:12.384518][info][25844][SensorBase.cpp:415] [AY69663001W] Color Streaming... frameRate=29.405920fps
+[12/10 15:21:13.696167][info][75592][Pipeline.cpp:367] [AY69663001W] Try to stop pipeline!
+[12/10 15:21:13.696186][info][75592][Pipeline.cpp:343] [AY69663001W] Try to stop streams!
+[12/10 15:21:13.696198][info][75592][SensorBase.cpp:224] [AY69663001W] Stream state changed from STREAMING to STOPPING@Color
+[12/10 15:21:13.836094][info][75592][SensorBase.cpp:224] [AY69663001W] Stream state changed from STOPPING to STOPPED@Color
+[12/10 15:21:13.836570][info][75592][Pipeline.cpp:357] [AY69663001W] Sensor stream stopped, sensorType=Color
+[12/10 15:21:13.836575][info][75592][Pipeline.cpp:363] [AY69663001W] Stop streams done!
+[12/10 15:21:13.852051][info][75592][Pipeline.cpp:393] [AY69663001W] Stop pipeline done!
+[12/10 15:21:13.852080][info][75592][Pipeline.cpp:65] [AY69663001W] Pipeline destroyed! @0x1E72B73CE30
+[12/10 15:21:13.852167][info][75592][SensorBase.cpp:61] [AY69663001W] SensorBase is destroyed
+[12/10 15:21:13.864364][warning][50728][Pipeline.cpp:324] [AY69663001W] Output frameset queue is full, drop oldest frameset! [**93 logs in 14711ms, last: 15:21:12.284480**]
