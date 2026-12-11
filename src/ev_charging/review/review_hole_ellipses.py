@@ -19,7 +19,7 @@ from ev_charging.paths import PROJECT_ROOT
 from ev_charging.review.http import ReviewRequestHandler, serve_review
 
 ROOT = PROJECT_ROOT
-DATASET = ROOT / "dataset/vision/hole_segmentation_ellipse_v2"
+DATASET = ROOT / "dataset/vision/hole_segmentation"
 REVIEWS = ROOT / "artifacts/hole_segmentation/human_ellipse_reviews"
 TEMPLATE = Path(__file__).with_name("hole_ellipse_review.html")
 LABELS = ("S_neg", "CC2", "S_pos", "CC1", "DC_neg", "DC_pos", "A_neg", "PE", "A_pos")

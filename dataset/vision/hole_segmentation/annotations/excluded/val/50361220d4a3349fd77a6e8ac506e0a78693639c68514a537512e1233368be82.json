@@ -1,0 +1,26 @@
+{
+  "image": "dataset/vision/images/historical/50361220d4a3349fd77a6e8ac506e0a78693639c68514a537512e1233368be82.jpg",
+  "image_sha256": "50361220d4a3349fd77a6e8ac506e0a78693639c68514a537512e1233368be82",
+  "width": 1920,
+  "height": 1080,
+  "split": "val",
+  "group_id": "historical_val_unknown_session",
+  "roi_bbox_xyxy": [
+    621,
+    279,
+    1271,
+    650
+  ],
+  "annotation_source": "ai_pseudo_labels_ellipse_with_structure_and_keypoints",
+  "human_reviewed": false,
+  "weights_sha256": [
+    "4d3a8eead2950bd01a3eca2929c57f65ae543608e7f5ca62cb065b2c104fcc36",
+    "d15b0d7b814c3f382a9a2a626b886e55fe46e6c9c18af7e0b2d091844ef794d2"
+  ],
+  "excluded": true,
+  "instances": [],
+  "diagnostics": {
+    "reason": "prior_visual_rejection"
+  },
+  "exclusion_reason": "prior_visual_rejection"
+}

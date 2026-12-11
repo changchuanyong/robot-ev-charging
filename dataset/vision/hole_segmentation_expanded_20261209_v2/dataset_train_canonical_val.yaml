@@ -1,0 +1,4 @@
+train: train_canonical_val.txt
+val: C:/Users/admin/orca/workspaces/robot-ev-charging/seg/dataset/vision/hole_segmentation/images/val
+names:
+  0: hole

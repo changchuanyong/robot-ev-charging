@@ -55,20 +55,10 @@ def _label(index, row):
 class Gemini2Probe:
     """Rectified Gemini 2 diagnostic; one camera session, optional display."""
 
-    def __init__(
-        self,
-        config: dict,
-        out: Path,
-        *,
-        show: bool = False,
-        exposure: int | None = None,
-        gain: int | None = None,
-    ):
+    def __init__(self, config: dict, out: Path, *, show: bool = False):
         self.config = config
         self.out = Path(out)
         self.show = show
-        self.exposure = exposure
-        self.gain = gain
         self.pipeline = PosePipeline(config)
         self.pipeline._load()
         self.rectified_camera = None
@@ -135,7 +125,7 @@ class Gemini2Probe:
         )
 
     def run_batch(self, count: int = 15, step: int = 3) -> None:
-        with Gemini2RGB(exposure=self.exposure, gain=self.gain) as camera:
+        with Gemini2RGB() as camera:
             captured = camera.capture(count, step)
             print("RGB frames:", len(captured), "camera:", camera.camera, flush=True)
             self._prepare(camera.camera)
@@ -167,7 +157,7 @@ class Gemini2Probe:
         processed = 0
         camera = None
         try:
-            with Gemini2RGB(exposure=self.exposure, gain=self.gain) as camera:
+            with Gemini2RGB() as camera:
                 for index, (image, _) in enumerate(camera.frames()):
                     if self.rectified_camera is None:
                         self._prepare(camera.camera)
@@ -205,21 +195,13 @@ def main():
     parser.add_argument("--config", type=Path, default=ROOT / "config/realsense_segmentation.json")
     parser.add_argument("--show", action="store_true", help="Open a live OpenCV window; Esc/Q quits early")
     parser.add_argument("--live", action="store_true", help="Keep capturing until Esc/Ctrl+C; implies --show")
-    parser.add_argument("--exposure", type=int, help="Manual color exposure; disables hardware AE")
-    parser.add_argument("--gain", type=int, help="Manual color gain; disables hardware AE")
     args = parser.parse_args()
     if args.live:
         args.show = True
     out = args.output
     out.mkdir(parents=True, exist_ok=False)
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))
-    probe = Gemini2Probe(
-        config,
-        out,
-        show=args.show,
-        exposure=args.exposure,
-        gain=args.gain,
-    )
+    probe = Gemini2Probe(config, out, show=args.show)
     probe.run_live() if args.live else probe.run_batch()
 
 

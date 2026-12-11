@@ -18,10 +18,8 @@ from ev_charging.vision.contracts import intrinsics_signature
 class Gemini2RGB:
     """One Orbbec Gemini 2 color stream; SDK intrinsics, 1280x720 MJPG 30 fps."""
 
-    def __init__(self, *, warmup_frames: int = 15, exposure: int | None = None, gain: int | None = None):
+    def __init__(self, *, warmup_frames: int = 15):
         self.warmup_frames = warmup_frames
-        self.exposure = exposure
-        self.gain = gain
         self.camera = None
         self._reader = None
 
@@ -40,12 +38,6 @@ class Gemini2RGB:
         config = sdk.Config()
         config.enable_stream(profile)
         reader.start(config)
-        if self.exposure is not None or self.gain is not None:
-            device.set_bool_property(sdk.OBPropertyID.OB_PROP_COLOR_AUTO_EXPOSURE_BOOL, False)
-            if self.exposure is not None:
-                device.set_int_property(sdk.OBPropertyID.OB_PROP_COLOR_EXPOSURE_INT, self.exposure)
-            if self.gain is not None:
-                device.set_int_property(sdk.OBPropertyID.OB_PROP_COLOR_GAIN_INT, self.gain)
         try:
             stream = profile.as_video_stream_profile()
             intr = stream.get_intrinsic()
@@ -112,9 +104,9 @@ class Gemini2RGB:
         return captured
 
 
-def capture_gemini2_rgb(count, step_frames, *, warmup_frames=15, exposure=None, gain=None):
+def capture_gemini2_rgb(count, step_frames, *, warmup_frames=15):
     """Capture only RGB, leaving robot control and model inference out of acquisition."""
-    with Gemini2RGB(warmup_frames=warmup_frames, exposure=exposure, gain=gain) as camera:
+    with Gemini2RGB(warmup_frames=warmup_frames) as camera:
         return camera.camera, camera.capture(count, step_frames)
 
 
@@ -126,8 +118,6 @@ def main():
     parser.add_argument("--condition", required=True, help="Physical setup and lighting")
     parser.add_argument("--frames", type=int, default=9)
     parser.add_argument("--step-frames", type=int, default=24)
-    parser.add_argument("--exposure", type=int, help="Manual color exposure; disables hardware AE")
-    parser.add_argument("--gain", type=int, help="Manual color gain; disables hardware AE")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", args.group):
         parser.error("--group must contain only letters, digits, hyphens and underscores")
@@ -135,12 +125,7 @@ def main():
         parser.error("--frames must be 1–30 and --step-frames must be 1–150")
     if args.output.exists():
         parser.error("--output must be a new directory")
-    camera, captured = capture_gemini2_rgb(
-        args.frames,
-        args.step_frames,
-        exposure=args.exposure,
-        gain=args.gain,
-    )
+    camera, captured = capture_gemini2_rgb(args.frames, args.step_frames)
     args.output.mkdir(parents=True, exist_ok=False)
     rows = []
     for index, (image, captured_at) in enumerate(captured):

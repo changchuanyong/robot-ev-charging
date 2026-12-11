@@ -1,0 +1,33 @@
+{
+  "image": "dataset/vision/images/2026-11-02/6ce131fc7eb7feeee1b429b98b5f6d11ca55c4e8fc05409371fb5174be0b7d67.png",
+  "image_sha256": "6ce131fc7eb7feeee1b429b98b5f6d11ca55c4e8fc05409371fb5174be0b7d67",
+  "width": 1920,
+  "height": 1080,
+  "split": "train",
+  "group_id": "capture_batch:d415_preview_20261102T005308721130Z",
+  "roi_bbox_xyxy": [
+    879,
+    222,
+    1742,
+    937
+  ],
+  "annotation_source": "ai_pseudo_labels_ellipse_with_structure_and_keypoints",
+  "human_reviewed": false,
+  "weights_sha256": [
+    "ba37f4f485bec440847bf76a31b1259f23a5d1efe38660eaa38a7b84953e194f",
+    "2b4ded68e81bfb91235364c3d207ff570f6e52d68ba73225fe9aba074307d972"
+  ],
+  "excluded": true,
+  "instances": [],
+  "diagnostics": {
+    "method": "observed_2d_layout",
+    "valid_center_count": 5,
+    "hypothesis_count": 0,
+    "selection_quality_ok": false,
+    "ambiguous": false,
+    "structural_support_ok": false,
+    "score_margin": null,
+    "anchor_pair_count": 3
+  },
+  "exclusion_reason": "insufficient_verified_apertures"
+}

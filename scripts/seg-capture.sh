@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
-# Capture one Gemini 2 RGB batch; the output directory must be new.
+# Capture one Gemini 2 RGB batch; runs with defaults, all arguments optional.
 set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/seg-common.sh"
-if [[ $# -lt 1 || "$1" == -* ]]; then
-  echo "用法: $0 <输出目录> --group <组名> --split <train|val|test> --condition <条件>" >&2
-  exit 2
+STAMP="$(date +%Y%m%d_%H%M%S)"
+OUT="$ROOT_WIN/artifacts/hole_segmentation/gemini2_batch_$STAMP"
+if [[ $# -gt 0 && "$1" != -* ]]; then
+  OUT="$(winpath "$1")"
+  shift
 fi
-OUT="$(winpath "$1")"
-shift
-run ev_charging.capture.gemini2_group --output "$OUT" "$@"
+run ev_charging.capture.gemini2_group \
+  --output "$OUT" \
+  --group "gemini2_$STAMP" \
+  --split train \
+  --condition "未填写" \
+  "$@"

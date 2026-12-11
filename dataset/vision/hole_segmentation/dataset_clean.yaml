@@ -1,0 +1,4 @@
+train: splits/clean_train.txt
+val: splits/clean_val.txt
+names:
+  0: hole

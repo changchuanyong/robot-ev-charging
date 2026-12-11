@@ -54,13 +54,15 @@ python -c "import ev_charging; print(ev_charging.__file__)"
 
 ```bash
 bash scripts/seg-live.sh                 # 持续诊断，Esc / Ctrl+C 结束
-bash scripts/seg-capture.sh <目录> --group <组名> --split train --condition "<条件>"
+bash scripts/seg-capture.sh               # 默认采集：新目录、group=gemini2_<时间>、train
 bash scripts/seg-train.sh                 # 默认数据集训练
 bash scripts/seg-train.sh <数据 YAML> --prepare-only
 bash scripts/seg-eval.sh                  # 评估到带时间戳的新 JSON
 bash scripts/seg-review.sh                # 椭圆人工复核
 bash scripts/seg-runs.sh                  # 训练 run 的 KEEP/ARCHIVE 清单，只读
 ```
+
+所有脚本都可以不带参数直接运行；额外参数会覆盖默认值，例如 `bash scripts/seg-capture.sh --group my_group --condition "室内白光"`。
 
 `seg-runs.sh` 不删除任何内容；它按 active 进程、最新完成、Git 跟踪、配置引用和内置 keep 集给出建议。需要指定解释器时设置 `PYTHON=/path/to/python`。
 
@@ -69,17 +71,16 @@ bash scripts/seg-runs.sh                  # 训练 run 的 KEEP/ARCHIVE 清单�
 当前相机：**Orbbec Gemini 2**，本机 SN `AY69663001W`，USB 2.0，RGB 1280×720 MJPG 30 fps，只采 RGB；内参来自 SDK，`validated: false`，不需要管理员权限，设备数必须恰好 1 台。
 
 ```powershell
-# 持续诊断：Esc / Ctrl+C 结束；--exposure 固定亮度
-python -m ev_charging.vision.locate.gemini2_probe --output artifacts/hole_segmentation/gemini2_live_v2 --live --exposure 12000
+# 持续诊断：Esc / Ctrl+C 结束
+python -m ev_charging.vision.locate.gemini2_probe --output artifacts/hole_segmentation/gemini2_live_v2 --live
 
 # 15 帧诊断；--show 开窗，默认离屏
 python -m ev_charging.vision.locate.gemini2_probe --output artifacts/hole_segmentation/gemini2_check_v3 --show
 
 # 采集一批 RGB；输出 rgb_XX.jpg + manifest.json
-python -m ev_charging.capture.gemini2_group --output artifacts/hole_segmentation/gemini2_batch_20261209 --group gemini2_mid_20261209 --split train --condition "室内白光，镜头正对，距离约 0.3 m" --exposure 12000
+python -m ev_charging.capture.gemini2_group --output artifacts/hole_segmentation/gemini2_batch_20261209 --group gemini2_mid_20261209 --split train --condition "室内白光，镜头正对，距离约 0.3 m"
 ```
 
-- `--exposure` / `--gain` 关闭硬件 AE 并写入手动值；不传则保持相机当前设置（默认硬件 AE）。
 - `--live` 持续采集并显示，保存首帧 `rgb_00.jpg` / `overlay_00.jpg` 和 `intrinsics.json`；`report.json` 记录最近 200 帧摘要。
 - 默认和 `--show` 采集 15 帧，逐帧写 `rgb_*.jpg`、`overlay_*.jpg`、`report.json`。
 - [realsense_segmentation.json](config/realsense_segmentation.json) 的相机字段是历史字段；Gemini 2 路径只读模型、布局和几何配置。
@@ -87,13 +88,10 @@ python -m ev_charging.capture.gemini2_group --output artifacts/hole_segmentation
 
 ## 数据集与训练
 
-主数据集：[dataset/vision/hole_segmentation/dataset.yaml](dataset/vision/hole_segmentation/dataset.yaml)（64 train / 11 val，`0: hole`，AI 辅助多边形，非独立验证）。
+主数据集：[dataset/vision/hole_segmentation/dataset.yaml](dataset/vision/hole_segmentation/dataset.yaml)（唯一数据集；group-aware 85 train / 14 val，`0: hole`；clean 122 / 11；34 quarantine / 6 duplicates，非独立验证）。
 
-| 数据集 | 用途 |
-| --- | --- |
-| `hole_segmentation_ellipse_v2` | 椭圆扩展：128 / 11；人工复核与评估默认输入 |
-| `hole_segmentation_ellipse_clean` | 去除与 val 近重复：122 / 11 |
-| `hole_segmentation_grouped` | 按采集组重分：85 / 14 |
+- `dataset.yaml` 是当前 map90 训练用的 group-aware 划分；`dataset_clean.yaml` 保留去重后的 122 / 11 划分用于对比。
+- `manifest.json` 记录 139 张导出图和 263 份标注（139 导出 + 124 草稿）；`group_manifest.json` 保留 133 行分组清单和 34 张 quarantine。
 
 - 现有数据来自 D415 图库；Gemini 2 批次是新采集组，不能和旧组混在同一划分。
 - 目标是“可见内孔区域”；外圈、安装孔和孔口端面不算分割目标。
@@ -106,7 +104,7 @@ python -m ev_charging.training.train_holes --data dataset/vision/hole_segmentati
 python -m ev_charging.training.train_holes --data dataset/vision/hole_segmentation/dataset.yaml
 
 # 微调示例（参数取自当前中距离实验）
-python -m ev_charging.training.train_holes --data dataset/vision/hole_segmentation_ellipse_clean/dataset.yaml --weights runs/hole_seg_final40/weights/best.pt --output runs/hole_seg_ft_20261209 --epochs 12 --imgsz 960 --batch 8 --lr0 0.0001 --mask-ratio 2 --mosaic 0
+python -m ev_charging.training.train_holes --data dataset/vision/hole_segmentation/dataset_clean.yaml --weights runs/hole_seg_final40/weights/best.pt --output runs/hole_seg_ft_20261209 --epochs 12 --imgsz 960 --batch 8 --lr0 0.0001 --mask-ratio 2 --mosaic 0
 ```
 
 - `--data` 必填；`--config` 默认 [train_holes.json](config/train_holes.json)；`--weights` 默认 `yolo11n-seg.pt`；`--prepare-only` 只校验数据。
@@ -132,7 +130,7 @@ python -m ev_charging.datasets.vision.prepare_holes --export --output dataset/vi
 ## 复核与评估
 
 ```powershell
-# 人工复核椭圆；默认数据集 hole_segmentation_ellipse_v2
+# 人工复核椭圆；默认数据集 hole_segmentation
 python -m ev_charging.review.review_hole_ellipses
 
 # 比较 mask-only 与边缘细化中心；需人工确认的 val 行
